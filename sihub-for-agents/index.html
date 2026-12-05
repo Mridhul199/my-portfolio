@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<script>document.documentElement.classList.add('js')</script>
+<title>SiHub for Agents · Case Study</title>
+<meta name="description" content="A concept for exposing a bank's recurring-payments hub to a customer's own AI assistant over MCP, designed to fit India's e-mandate, authentication and data-protection rules. Case study by Mridhul Aswin."/>
+<meta name="author" content="Mridhul Aswin"/>
+<link rel="canonical" href="https://mridhul199.github.io/my-portfolio/sihub-for-agents/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://mridhul199.github.io/my-portfolio/sihub-for-agents/"/>
+<meta property="og:title" content="SiHub for Agents · Mridhul Aswin"/>
+<meta property="og:description" content="A concept for exposing a bank's recurring-payments hub to a customer's own AI assistant over MCP, designed to fit India's e-mandate, authentication and data-protection rules."/>
+<meta property="og:image" content="https://mridhul199.github.io/my-portfolio/assets/og/recurring-payments-hub.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="SiHub for Agents · Mridhul Aswin"/>
+<meta name="twitter:description" content="A concept for exposing a bank's recurring-payments hub to a customer's own AI assistant over MCP, designed inside India's payments and data-protection rules."/>
+<meta name="twitter:image" content="https://mridhul199.github.io/my-portfolio/assets/og/recurring-payments-hub.png"/>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"/>
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32"/>
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png"/>
+<link rel="preload" href="../assets/fonts/switzer-800.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="../assets/fonts/switzer-500.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="../styles/type.css?v=65"/>
+<style>
+:root{
+  --orange:#F26522; --orange-hover:#D9541A; --orange-tint:#FEF0E8; --orange-tint-2:#FFF7F1;
+  --text-1:#0D1526; --text-2:#4A5568; --text-3:#8A97AC;
+  --canvas:#F7F8FA; --surface:#FFFFFF; --surface-2:#FAFBFC;
+  --border:#E2E8F0; --border-strong:#CBD5E0;
+  --success:#0A8F5C; --warning:#D97706; --error:#C0392B;
+  --success-tint:#E6F4EE; --warning-tint:#FEF3E2; --error-tint:#FBE9E7;
+  --f:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --r-s:4px; --r-m:6px; --r-l:8px; --r-xl:12px; --r-2xl:16px; --r-pill:999px;
+  --sh-1:0 1px 2px rgba(13,21,38,.04),0 0 0 1px rgba(13,21,38,.04);
+  --sh-2:0 4px 12px rgba(13,21,38,.06),0 0 0 1px rgba(13,21,38,.05);
+  --sh-3:0 12px 32px rgba(13,21,38,.08),0 0 0 1px rgba(13,21,38,.06);
+  --container:1200px; --gutter:32px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;scroll-behavior:smooth}
+body{font-family:var(--f);font-size:16px;line-height:1.55;color:var(--text-1);background:var(--canvas);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--orange);text-decoration:none}
+img,svg{display:block;max-width:100%}
+code{font-family:var(--mono);font-size:.85em;background:var(--canvas);padding:2px 5px;border-radius:var(--r-s);border:1px solid var(--border)}
+
+.shell{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+.shell.narrow{max-width:920px}
+
+.bg-deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bg-deco::before,.bg-deco::after{content:"";position:absolute;border-radius:50%;filter:blur(40px)}
+.bg-deco::before{width:600px;height:600px;top:-200px;left:-200px;background:radial-gradient(circle,rgba(242,101,34,.05),transparent 60%)}
+.bg-deco::after{width:800px;height:800px;bottom:-300px;right:-300px;background:radial-gradient(circle,rgba(242,101,34,.04),transparent 60%)}
+main{position:relative;z-index:1}
+
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);padding:6px 10px;background:var(--orange-tint);border-radius:var(--r-pill)}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--orange)}
+h1,h2,h3,h4,h5{margin:0;letter-spacing:-.02em;font-weight:600;color:var(--text-1)}
+h1{font-size:54px;line-height:1.05;letter-spacing:-.03em}
+h2{font-size:32px;line-height:1.15;letter-spacing:-.025em}
+h3{font-size:20px;line-height:1.3}
+h4{font-size:16px;line-height:1.35}
+.lead{font-size:18px;line-height:1.6;color:var(--text-2);max-width:65ch}
+p{margin:0;color:var(--text-2)}
+p.para{font-size:16px;line-height:1.7;color:var(--text-2);max-width:68ch;margin-top:18px}
+p.para + p.para{margin-top:16px}
+.muted{color:var(--text-3)}
+
+section{padding:72px 0;position:relative;border-top:1px solid var(--border)}
+.section-head{margin-bottom:36px;max-width:760px}
+.section-head h2{margin-top:12px}
+.section-head .lead{margin-top:16px}
+.sec-num{font-family:var(--mono);font-size:12px;color:var(--orange);font-weight:500;letter-spacing:.06em}
+
+.hero{padding:88px 0 8px}
+.hero h1{max-width:17ch;margin-top:20px}
+.hero .lead{margin-top:22px;font-size:20px;max-width:54ch}
+.hero .lead strong{color:var(--text-1);font-weight:600}
+
+.meta-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;margin-top:48px}
+@media(max-width:760px){.meta-bar{grid-template-columns:1fr}}
+.meta-cell{background:var(--surface);padding:18px 20px}
+.meta-cell .mk{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:6px}
+.meta-cell .mv{font-size:14px;font-weight:500;color:var(--text-1);line-height:1.4}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+@media(max-width:760px){.stats{grid-template-columns:1fr}}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:22px 24px;box-shadow:var(--sh-1)}
+.stat .n{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.stat .n .u{color:var(--orange)}
+.stat .l{font-size:13px;color:var(--text-2);margin-top:8px}
+
+.step-callout{background:linear-gradient(180deg,var(--orange-tint-2) 0%,var(--surface) 60%);border:1px solid var(--orange-tint);border-radius:var(--r-xl);padding:24px;display:grid;grid-template-columns:40px 1fr;gap:16px;align-items:start;margin-top:28px}
+.step-callout-ico{width:40px;height:40px;border-radius:10px;background:var(--orange-tint);color:var(--orange);display:grid;place-items:center;font-size:20px;font-weight:700}
+.step-callout h4{font-size:15px;margin:0 0 8px;color:var(--text-1)}
+.step-callout p{font-size:14px;line-height:1.6;color:var(--text-2);margin:0}
+.step-callout.warn{background:linear-gradient(180deg,var(--error-tint) 0%,var(--surface) 60%);border-color:var(--error-tint)}
+.step-callout.warn .step-callout-ico{background:var(--error-tint);color:var(--error)}
+
+/* ---- Mockup slots: every visual is a labelled placeholder until art lands ---- */
+figure{margin:32px 0 0}
+.frame{border:1px solid var(--border);border-radius:var(--r-2xl);background:var(--surface);overflow:hidden;box-shadow:var(--sh-2)}
+.frame img{display:block;width:100%;height:auto}
+.slot{min-height:240px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;text-align:center;padding:40px 32px;background:repeating-linear-gradient(45deg,var(--surface) 0 12px,var(--surface-2) 12px 24px)}
+.slot.tall{min-height:420px}
+.slot .ph-tag{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);background:var(--orange-tint);padding:4px 9px;border-radius:var(--r-pill)}
+.slot b{font-size:16px;font-weight:600;color:var(--text-1);max-width:46ch}
+.slot p{font-size:13.5px;line-height:1.65;color:var(--text-2);max-width:62ch}
+.slot code{font-family:var(--mono);font-size:11px;color:var(--text-3);background:transparent;border:1px dashed var(--border-strong);padding:4px 9px}
+.slot-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px;align-items:start}
+.frame video{display:block;width:100%;height:auto;background:#1f1e1d}
+.lightbox{position:fixed;inset:0;background:rgba(10,10,9,.88);backdrop-filter:blur(8px);z-index:200;display:none;align-items:center;justify-content:center;padding:32px;cursor:zoom-out}
+.lightbox.is-open{display:flex}
+.lightbox img{max-width:94vw;max-height:92vh;border-radius:var(--r-l);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+[data-shot]{position:relative}
+.frame img{display:block;width:100%;height:auto}
+.frame[data-shot]:has(img){cursor:zoom-in}
+.zoom-hint{position:absolute;top:10px;right:10px;font-size:11px;font-weight:600;color:#fff;background:rgba(20,20,18,.66);backdrop-filter:blur(4px);padding:5px 10px;border-radius:999px;pointer-events:none;opacity:0;transition:opacity 160ms}
+.frame[data-shot]:hover .zoom-hint{opacity:1}
+.frame video + .zoom-hint,.frame:has(video) .zoom-hint{display:none}
+
+.vidcap{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.vidcap b{color:var(--text-1);font-weight:600}
+.runtime{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--orange);background:var(--orange-tint);padding:3px 8px;border-radius:var(--r-pill)}
+@media(max-width:760px){.slot-grid{grid-template-columns:1fr}}
+.slot-grid figure{margin:0}
+figcaption{font-size:12.5px;color:var(--text-3);margin-top:12px;line-height:1.55;max-width:68ch}
+
+.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.cards-grid.three{grid-template-columns:repeat(3,1fr)}
+@media(max-width:760px){.cards-grid,.cards-grid.three{grid-template-columns:1fr}}
+.pcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:20px 22px;box-shadow:var(--sh-1)}
+.pcard .tag{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--error)}
+.pcard.ok .tag{color:var(--orange)}
+.pcard.goal .tag{color:var(--text-3)}
+.pcard h4{font-size:15px;margin:8px 0 6px}
+.pcard p{font-size:13px;line-height:1.6;color:var(--text-2)}
+
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:28px;position:relative}
+@media(max-width:760px){.timeline{grid-template-columns:1fr;gap:10px}}
+.tl-step{position:relative;padding:0 14px}
+.tl-step .tl-dot{width:14px;height:14px;border-radius:50%;background:var(--surface);border:2px solid var(--orange);position:relative;z-index:2}
+.tl-step::before{content:"";position:absolute;top:6px;left:0;right:0;height:2px;background:var(--border)}
+.tl-step:first-child::before{left:50%}
+.tl-step:last-child::before{right:50%}
+@media(max-width:760px){.tl-step::before{display:none}}
+.tl-step h4{font-size:14px;margin:14px 0 6px}
+.tl-step p{font-size:12.5px;line-height:1.6;color:var(--text-2)}
+
+.decision{display:grid;grid-template-columns:auto 1fr;gap:18px;padding:24px 0;border-bottom:1px solid var(--border);align-items:start}
+.decision:last-child{border-bottom:none}
+.decision .d-num{font-size:28px;font-weight:800;color:var(--orange-tint);letter-spacing:-.03em;line-height:1;width:48px}
+.decision h4{font-size:17px;margin-bottom:6px}
+.decision .d-rationale{font-size:14px;line-height:1.65;color:var(--text-2);margin-top:8px}
+.decision .d-rationale b{color:var(--text-1);font-weight:600}
+
+.ctable{width:100%;border-collapse:separate;border-spacing:0;margin-top:28px;font-size:13.5px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden}
+.ctable th{text-align:left;font-size:10px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--text-3);padding:14px 18px;background:var(--surface-2);border-bottom:1px solid var(--border)}
+.ctable td{padding:16px 18px;border-bottom:1px solid var(--border);color:var(--text-2);line-height:1.6;vertical-align:top}
+.ctable tr:last-child td{border-bottom:none}
+.ctable td b{color:var(--text-1);font-weight:600}
+.ctable td .ref{display:block;font-family:var(--mono);font-size:10.5px;color:var(--text-3);margin-top:5px}
+@media(max-width:760px){.ctable,.ctable tbody,.ctable tr,.ctable td{display:block;width:100%}.ctable thead{display:none}.ctable td{border-bottom:none;padding:10px 16px}.ctable tr{border-bottom:1px solid var(--border);padding:8px 0}}
+
+.tiers{margin-top:28px;display:grid;gap:12px}
+.tier{display:grid;grid-template-columns:72px 1fr auto;gap:18px;align-items:center;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--border-strong);border-radius:var(--r-xl);padding:18px 22px;box-shadow:var(--sh-1)}
+@media(max-width:760px){.tier{grid-template-columns:1fr;gap:8px}}
+.tier .t-n{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
+.tier h4{font-size:15px;margin-bottom:4px}
+.tier p{font-size:13px;line-height:1.6}
+.tier .t-gate{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:6px 11px;border-radius:var(--r-pill);white-space:nowrap}
+.tier.t-read{border-left-color:var(--success)} .tier.t-read .t-gate{background:var(--success-tint);color:var(--success)}
+.tier.t-write{border-left-color:var(--success)} .tier.t-write .t-gate{background:var(--success-tint);color:var(--success)}
+.tier.t-afa{border-left-color:var(--warning)} .tier.t-afa .t-gate{background:var(--warning-tint);color:var(--warning)}
+.tier.t-never{border-left-color:var(--error);opacity:.75} .tier.t-never .t-gate{background:var(--error-tint);color:var(--error)}
+
+.codeblock{margin-top:28px;background:#0D1526;border-radius:var(--r-xl);padding:22px 24px;overflow-x:auto;box-shadow:var(--sh-2)}
+.codeblock pre{margin:0;font-family:var(--mono);font-size:12.5px;line-height:1.75;color:#C9D4E6;white-space:pre}
+.codeblock .c-key{color:#8FB8F0} .codeblock .c-str{color:#9BD4A0} .codeblock .c-com{color:#6E7D94;font-style:italic}
+.cb-label{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:10px;display:block}
+
+.status-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+@media(max-width:760px){.status-grid{grid-template-columns:1fr}}
+.scol{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:22px 24px;box-shadow:var(--sh-1)}
+.scol h4{font-size:14px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.scol h4 .sdot{width:8px;height:8px;border-radius:50%;background:var(--success)}
+.scol.open h4 .sdot{background:var(--warning)}
+.scol ul{margin:0;padding-left:18px}
+.scol li{font-size:13.5px;line-height:1.7;color:var(--text-2);margin-bottom:8px}
+.scol li:last-child{margin-bottom:0}
+.scol li b{color:var(--text-1);font-weight:600}
+
+.clean{list-style:none;padding:0;margin:24px 0 0}
+.clean li{position:relative;padding-left:26px;font-size:15px;line-height:1.7;color:var(--text-2);margin-bottom:14px;max-width:68ch}
+.clean li::before{content:"";position:absolute;left:0;top:10px;width:12px;height:2px;background:var(--orange)}
+.clean li b{color:var(--text-1);font-weight:600}
+
+.note{margin-top:28px;border-left:2px solid var(--border-strong);padding:4px 0 4px 20px;font-size:13.5px;line-height:1.7;color:var(--text-3);max-width:66ch}
+</style>
+</head>
+<body data-auto-reveal>
+<link rel="stylesheet" href="../styles/casestudy-bone.css?v=65"/>
+<style>
+.pf-bridge{position:sticky;top:0;z-index:50;background:rgba(234,235,229,.78);-webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--border)}
+.pf-bridge .pf-bridge-inner{display:flex;align-items:center;justify-content:space-between;height:48px;gap:16px}
+.pf-bridge-link{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--text-1);letter-spacing:-.01em}
+.pf-bridge-link svg{width:15px;height:15px;stroke:var(--orange)}
+.pf-bridge-link:hover{color:var(--orange)}
+.pf-bridge-ctx{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
+@media(max-width:760px){.pf-bridge-ctx{display:none}}
+</style>
+<nav class="pf-bridge" data-nav aria-label="Portfolio">
+  <div class="shell pf-bridge-inner">
+    <a class="pf-bridge-link" href="../" aria-label="Back to Mridhul Aswin portfolio home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        <svg class="brand-mark" viewBox="0 0 1127 570" role="img" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M702.404 295.468C693.803 312.714 683.746 330.461 675.43 347.745L648.393 402.667C637.394 424.903 628.861 446.62 606.8 459.822C601.867 462.775 598.53 465.207 592.788 467.051C557.047 478.535 520.497 467.721 498.837 436.846C492.128 427.154 488.017 416.899 483.098 406.325C475.671 392.548 468.976 376.433 461.735 363.101C445.747 333.656 431.777 303.729 416.832 273.772L360.833 162.654C346.2 133.396 332.243 103.791 317.057 74.8195C309.298 60.0089 302.955 44.8875 295.058 30.1668C292.633 25.6491 288.404 16.5237 285.268 12.7381L285.033 12.2823C283.409 9.18063 282.041 8.73162 281.35 5.1257C282.11 2.12768 281.585 3.26742 283.906 0.746037C288.163 -0.255607 304.662 0.0415046 309.892 0.041505L360.951 0.0415095C426.933 0.0484232 492.985 0.11058 558.975 0.0207829C560.875 0.0207831 563.127 0.186569 564.799 1.13986C566.181 1.92736 566.07 2.41783 566.692 3.91685L566.775 6.47965L568.779 9.31878C569.435 11.7158 570.333 13.0905 571.308 15.301C579.806 34.4843 590.487 52.8317 599.69 71.5313C633.124 140.4 667.354 208.884 702.369 276.965L703.274 276.307C704.487 277.896 704.293 278.752 704.322 280.805L704.33 281.551L705.23 282.168C705.542 283.997 705.493 288.736 705.524 290.827L710.313 295.851L709.359 297.022L708.188 295.585C706.603 297.203 706.242 297.824 704.021 298.302L702.715 297.862C702.528 296.841 702.397 296.481 702.404 295.468Z"/>
+          <path fill="currentColor" d="M1126.95 561.482L1126.63 567.443C1125.86 568.689 1125.56 569.439 1123.76 569.305C1105.86 567.962 1087.82 568.412 1069.87 568.416L905.37 568.423C895.212 568.418 854.531 567.591 847.655 569.308C842.104 557.755 834.517 545.506 828.7 533.683C800.931 476.675 772.602 419.942 743.715 363.491C740.408 357.114 710.776 296.272 710.313 295.851L705.524 290.827C705.493 288.736 705.542 283.998 705.23 282.168C712.588 272.522 716.377 264.056 721.828 253.269C736.182 224.863 750.427 196.321 764.645 167.854C777.92 141.276 787.836 116.709 818.597 106.596C819.943 105.574 821.887 104.234 822.987 103.045C826.741 99.2322 840.765 96.6693 846.325 96.8489C856.271 97.1736 856.412 97.5467 864.643 100.448C868.667 101.001 872.223 103.266 874.341 106.707C890.248 109.981 902.235 122.028 912.187 134.373C916.261 139.425 923.882 155.666 927.105 161.885C935.777 178.618 943.341 195.409 951.965 212.303L1069.78 447.183L1111.07 530.134C1115.8 539.478 1121.5 553.627 1126.95 561.482Z"/>
+          <path fill="var(--accent,var(--orange,#E72604))" d="M8.6642 568.977L5.99921e-05 569.597C2.86737 559.391 5.78303 555.826 10.4398 546.554L30.0066 507.746L107.7 351.643C116.945 332.766 132.318 306.453 139.061 286.995C144.872 286.391 150.71 286.103 156.548 286.133L272.892 286.115C283.021 286.117 319.038 285.443 327.053 287.073C338.059 289.239 348.174 294.61 356.127 302.51C378.112 323.359 383.073 340.868 379.432 370.759C377.898 383.334 364.625 404.476 358.78 416.344L314.858 503.901C310.554 512.365 307.051 521.827 302.753 530.543C298.124 539.933 285.646 559.143 284.534 568.795C268.891 567.672 250.437 568.274 234.719 568.363L163.243 568.451L69.1057 568.436C49.2003 568.421 28.4521 567.948 8.6642 568.977Z"/>
+        </svg>
+      <span class="pf-brand-name">Mridhul Aswin</span>
+    </a>
+    <span class="pf-bridge-ctx">Selected work · SiHub for Agents</span>
+    <nav class="cs-nav-links" aria-label="Primary">
+      <a class="hover-link" href="../about/">About</a>
+      <a class="hover-link" href="../work/">Work</a>
+      <a class="hover-link" href="../resume/">Résumé</a>
+      <a class="hover-link cta" href="#cs-contact">Contact</a>
+    </nav>
+  </div>
+</nav>
+
+<div class="bg-deco"></div>
+
+<main>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="shell narrow">
+    <span class="eyebrow"><span class="dot"></span> SiHub for Agents</span>
+    <h1 data-split-words>Cancel a subscription by saying so.</h1>
+    <p class="lead">A concept for opening <strong>SiHub</strong>, a bank's recurring-payments hub, to the customer's own AI assistant. The design had to fit India's e-mandate, authentication and data-protection rules, not work around them.</p>
+    <div class="meta-bar">
+      <div class="meta-cell"><div class="mk">My role</div><div class="mv">UX &amp; agent-experience design, regulatory research</div></div>
+      <div class="meta-cell"><div class="mk">Type</div><div class="mv">New channel for a shipped product</div></div>
+      <div class="meta-cell"><div class="mk">Surface</div><div class="mv">MCP server · chat · bank approval screen</div></div>
+      <div class="meta-cell"><div class="mk">Status</div><div class="mv">Documented, not built</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- 01 OVERVIEW -->
+<section id="overview">
+  <div class="shell narrow">
+    <div class="section-head">
+      <span class="sec-num">01 · Overview</span>
+      <h2>SiHub without a screen.</h2>
+    </div>
+    <p class="para">SiHub is a live product: one dashboard where a cardholder can see, modify and cancel every recurring payment set against their card, delivered under <b>50+ partner brands</b>. I redesigned it as a screen. This project asks what it becomes when there is no screen.</p>
+    <p class="para">The premise is a conversation the user is already having. They tell their assistant to cut down their entertainment subscriptions. The assistant can't see any of them unless the bank has published a connector it can call. That connector is the product: an <b>MCP server</b> that lets any assistant read a customer's mandates, reason about them, and prepare changes the customer then approves on the bank's own screen.</p>
+    <p class="para">Most of the work was regulatory. In India, cancelling a mandate is an authenticated payment event, and an AI assistant cannot hold an authentication factor. That one fact decides the architecture, the tool surface, and the shape of every conversation the product can have.</p>
+    <div class="stats">
+      <div class="stat"><div class="n">4</div><div class="l">Actions a mandate permits under RBI rules. Pause is not one of them.</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">Tools in the agent surface that can complete a money action</div></div>
+      <div class="stat"><div class="n">24<span class="u">h</span></div><div class="l">Pre-debit notice window the agent has to account for, per rail</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 PROBLEM -->
+<section id="problem">
+  <div class="shell narrow">
+    <div class="section-head">
+      <span class="sec-num">02 · The Problem</span>
+      <h2>The cancel moment is moving out of the bank's app.</h2>
+      <p class="lead">People don't open a payments dashboard to browse. They open it to stop something. That intent now gets typed into an assistant instead, and lands nowhere.</p>
+    </div>
+    <p class="para">Ask any assistant to cancel a subscription today and you get a plausible set of steps, a guessed URL, or a confident claim about something it did not do. The user still has to find the dashboard themselves, which is the friction that made them ask in the first place.</p>
+    <p class="para">For the bank the risk runs the other way. India's consumer regulator has been penalising <b>subscription traps</b>, meaning cancellation that is hidden, hard or needlessly complex, since 2023. A channel where cancelling is easy is worth having. But when an AI says it cancelled and didn't, the complaint goes to the bank, not to the assistant provider.</p>
+    <div class="step-callout">
+      <div class="step-callout-ico">?</div>
+      <div>
+        <h4>The core question</h4>
+        <p>How might a customer point their own AI assistant at their mandates and act on them in plain language, without the assistant ever holding an authentication factor, moving money, or being taken at its word about something it didn't do?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 GOALS -->
+<section id="goals">
+  <div class="shell narrow">
+    <div class="section-head">
+      <span class="sec-num">03 · Goals</span>
+      <h2>What the channel had to achieve.</h2>
+    </div>
+    <div class="cards-grid">
+      <div class="pcard goal"><div class="tag">Goal 01</div><h4>Answer the question that was actually asked</h4><p>"What am I paying for that I don't use" is a question. A dashboard answers it badly. The channel has to be useful on that, not on novelty.</p></div>
+      <div class="pcard goal"><div class="tag">Goal 02</div><h4>Make the agent structurally unable to overstep</h4><p>A prompt asking it to behave is not enough. The unsafe action should not exist in the tool surface, so it cannot be called or promised.</p></div>
+      <div class="pcard goal"><div class="tag">Goal 03</div><h4>Keep authentication on the bank's surface</h4><p>No factor enters a chat transcript. The approval screen carries both the bank's identity and its legal protection.</p></div>
+      <div class="pcard goal"><div class="tag">Goal 04</div><h4>Never be the only door</h4><p>Everything the agent can do stays available in SiHub at equal or lower effort. Otherwise the assistant becomes a toll gate on cancellation.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 PROCESS -->
+<section id="process">
+  <div class="shell narrow">
+    <div class="section-head">
+      <span class="sec-num">04 · Process</span>
+      <h2>How I worked.</h2>
+      <p class="lead">The regulation came before the wireframes, because it decides what the wireframes are allowed to show.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-step"><div class="tl-dot"></div><h4>Scenario</h4><p>Wrote the conversation first. One sentence a user would type, and the reply that would have to follow.</p></div>
+      <div class="tl-step"><div class="tl-dot"></div><h4>Regulation</h4><p>Read the primary RBI and DPDP text directly, clause by clause, instead of trusting commentary.</p></div>
+      <div class="tl-step"><div class="tl-dot"></div><h4>Tiers</h4><p>Turned the findings into one rule, then into four capability tiers.</p></div>
+      <div class="tl-step"><div class="tl-dot"></div><h4>Surface</h4><p>Designed the tool surface and response shape as the interface, because for the model that is what they are.</p></div>
+      <div class="tl-step"><div class="tl-dot"></div><h4>Brief</h4><p>Wrote the five questions only a bank's legal team can answer, and what changes on each answer.</p></div>
+    </div>
+    <div class="note">Two documents came out of this before any pixel: a concept and constraints doc, and an answers doc resolving five of the eight open questions against primary sources. This page is the short version of both.</div>
+  </div>
+</section>
+
+<!-- 05 THE AUDIT -->
+<section id="before">
+  <div class="shell narrow">
+    <div class="section-head">
+      <span class="sec-num">05 · The Constraints Audit</span>
+      <h2>Reading the rules before drawing anything.</h2>
+      <p class="lead">Public commentary on Indian payments regulation is wrong often enough to design a product into a wall. I went to the primary text instead. Three findings changed the design and one nearly ended it.</p>
+    </div>
+
+    <table class="ctable">
+      <thead><tr><th style="width:30%">Constraint</th><th>What it does to the channel</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>Mandate changes need AFA</b><span class="ref">E-mandate Framework 2026, Cl. 4(e)</span></td>
+          <td>Any modification or withdrawal requires an additional factor of authentication validated by the issuer. An assistant cannot hold one. <b>The agent can prepare a change; it can never complete one.</b></td>
+        </tr>
+        <tr>
+          <td><b>"Pause" does not exist</b><span class="ref">Cl. 4(b), 4(c), 6(c)</span></td>
+          <td>The words "pause" and "skip" appear nowhere in the framework. A customer may opt out of a particular transaction, modify the validity period, modify the maximum value, or withdraw. <b>The product's verbs had to be rebuilt from those four.</b></td>
+        </tr>
+        <tr>
+          <td><b>eNACH is a different regime</b><span class="ref">Cl. 2, cards / PPI / UPI only</span></td>
+          <td>SiHub spans three rails but only two sit under this framework. NACH runs under separate NPCI guidelines with its own cancellation mechanics. <b>Rail-specific behaviour can't be generalised by the model.</b></td>
+        </tr>
+        <tr>
+          <td><b>SMS OTP is retained</b><span class="ref">Authentication Directions 2025, Cl. 5.I.6</span></td>
+          <td>Widely reported as being phased out; the operative text still names it as a valid factor. The commentary was reading a press release's ambitions as the directions' text. <b>Settled a handoff design question.</b></td>
+        </tr>
+        <tr>
+          <td><b>Customer limits can't throttle mandates</b><span class="ref">Cl. 5(b)</span></td>
+          <td>Payments under e-mandates are not subject to other customer-set limits. <b>Closes off the obvious shortcut of giving the agent a spend cap.</b></td>
+        </tr>
+        <tr>
+          <td><b>Consent is read down to necessity</b><span class="ref">DPDP Act 2023, s.6(1)</span></td>
+          <td>Consent is limited to the data necessary for the stated purpose, whatever the user clicked. <b>Every extra field in a response is unconsented data.</b> Withdrawal must also be as easy as granting was, so one-tap connect obliges one-tap revoke.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="step-callout warn">
+      <div class="step-callout-ico">!</div>
+      <div>
+        <h4>The finding that nearly ended it</h4>
+        <p>DPDP permits transfer abroad unless the government restricts a country, but <b>s.16(2) defers to any Indian law that is stricter</b>. For a bank that is RBI's payment-data localisation directive: payment data stored only in India, and where processed abroad, deleted within 24 hours. A chat transcript held by a foreign assistant provider is not deleted in 24 hours. Whether the directive reaches a connector the customer initiated, with no contract and no vendor relationship, is the question the whole product rests on.</p>
+      </div>
+    </div>
+
+    <p class="para">That reframed the data design. Minimisation stopped being good hygiene and became the reason the strict reading is survivable: pseudonymised merchant handles in the agent's view, real names rendered only on the bank's approval screen, no mandate references or card digits in the channel at all. <b>The agent can work with "six entertainment mandates totalling ₹2,489" without holding the profile.</b></p>
+
+    <figure>
+      <div class="frame" data-shot="assets/constraints/constraint-map.jpg">
+          <img src="assets/constraints/constraint-map.jpg" alt="The corridor the agent works in, and the gate it cannot pass" loading="lazy">
+          <span class="zoom-hint">Zoom</span>
+        </div>
+      <figcaption>The audit output. Every later design decision traces back to a wall on this map.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 06 SOLUTION -->
+<section id="solution">
+  <div class="shell narrow">
+    <div class="section-head">
+      <span class="sec-num">06 · The Solution</span>
+      <h2>One rule, and the structure it forces.</h2>
+      <p class="lead">Everything in the audit comes down to one sentence, and that sentence sets the architecture.</p>
+    </div>
+
+    <div class="step-callout">
+      <div class="step-callout-ico">→</div>
+      <div>
+        <h4>The rule</h4>
+        <p>The agent can read, reason and draft. <b>It can never be the last hand on an irreversible money action.</b></p>
+      </div>
+    </div>
+
+    <p class="para">That rule is enforced in the tool surface rather than in a prompt. There is no <code>cancel_mandate</code> tool. A model cannot call a tool that does not exist, so it cannot promise one either.</p>
+
+    <div class="tiers">
+      <div class="tier t-read"><div class="t-n">Tier 0</div><div><h4>Read</h4><p>List mandates, next debit dates, per-mandate monthly cost, category, what changed since last month.</p></div><div class="t-gate">In chat</div></div>
+      <div class="tier t-write"><div class="t-n">Tier 1</div><div><h4>Reversible writes</h4><p>Tag, categorise, mute an alert, flag for review, build a draft cancellation basket. No money moves.</p></div><div class="t-gate">In chat</div></div>
+      <div class="tier t-afa"><div class="t-n">Tier 2</div><div><h4>Mandate modification</h4><p>Opt out of a transaction, change validity or cap, withdraw. Agent prepares a proposal; it receives a status back, nothing more.</p></div><div class="t-gate">Bank screen · AFA</div></div>
+      <div class="tier t-never"><div class="t-n">Tier 3</div><div><h4>Not exposed</h4><p>Creating a mandate, raising a cap, adding a payee, filing a dispute. Absent from the surface entirely.</p></div><div class="t-gate">Never</div></div>
+    </div>
+
+    <h3 style="margin-top:56px">The three beats</h3>
+    <p class="para">Every useful conversation in this product has the same shape. The middle one does the real work.</p>
+
+    <div class="decision">
+      <div class="d-num">01</div>
+      <div>
+        <h4>See</h4>
+        <p class="d-rationale">The assistant lists candidates with per-item monthly cost, next debit date and a <b>server-computed total</b>. Never a figure the model added up itself. The assistant asks about low-confidence categorisations rather than assuming, because "entertainment" is the user's word, not a schema value.</p>
+      </div>
+    </div>
+    <div class="decision">
+      <div class="d-num">02</div>
+      <div>
+        <h4>Understand the consequence</h4>
+        <p class="d-rationale">One sentence from the user produces three different outcomes. <b>Cancel now and access ends immediately, with no refund this cycle. This one is inside the 24-hour notice window, so the charge still goes through and cancellation applies from January. This issuer doesn't support pausing at all.</b> In the screen redesign this copy lived in a confirmation modal I controlled. Here it has to survive a trip through a model, so it ships inside the payload.</p>
+      </div>
+    </div>
+    <div class="decision">
+      <div class="d-num">03</div>
+      <div>
+        <h4>Approve, once</h4>
+        <p class="d-rationale">One itemised approval for the whole basket, on the bank's screen, with the bank's authentication. Six separate OTP ceremonies would make this worse than the app and leave users stranded half-cancelled. <b>Whether one AFA event can cover several withdrawals is still open, and it decides this beat.</b> The approval screen is built itemised and server-rendered either way, so batching stays a config flag.</p>
+      </div>
+    </div>
+
+    <figure>
+      <div class="frame" data-shot="assets/demo/still-list.jpg">
+        <video src="assets/demo/sihub-for-agents-demo.mp4"
+               poster="assets/demo/poster.jpg" controls preload="none"
+               playsinline width="1920" height="1080"></video>
+      </div>
+      <figcaption class="vidcap">
+        <span class="runtime">1:01</span>
+        <span><b>The whole journey, end to end.</b> Asking the question, finding the
+        connector in the plugin directory, the listing, sign-up, the permission grant,
+        the answer, and the cancellation approved on the issuer's own page. Rendered
+        from code: SVG per frame, no editor, no timeline.</span>
+      </figcaption>
+    </figure>
+
+    <div class="slot-grid">
+      <figure>
+        <div class="frame" data-shot="assets/demo/still-chat.jpg">
+          <img src="assets/demo/still-chat.jpg" alt="Claude's reply, explaining it cannot see the accounts" loading="lazy">
+          <span class="zoom-hint">Zoom</span>
+        </div>
+        <figcaption>Beat 1. Claude reasons about the problem and says plainly that it
+        cannot see the accounts, rather than guessing at merchant names.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame" data-shot="assets/demo/still-permission.jpg">
+          <img src="assets/demo/still-permission.jpg" alt="The BillDesk SiHub permission screen" loading="lazy">
+          <span class="zoom-hint">Zoom</span>
+        </div>
+        <figcaption>The permission grant, in SiHub's own design. Reading and arithmetic
+        are granted once; changing anything is not.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame" data-shot="assets/demo/still-list.jpg">
+          <img src="assets/demo/still-list.jpg" alt="Six subscriptions listed in SiHub's row design" loading="lazy">
+          <span class="zoom-hint">Zoom</span>
+        </div>
+        <figcaption>Beat 2. The answer arrives in SiHub's own row anatomy, dashed rule
+        and all, so it does not read as a table the model invented.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame" data-shot="assets/demo/still-acs.jpg">
+          <img src="assets/demo/still-acs.jpg" alt="The card issuer's ACS page on a phone" loading="lazy">
+          <span class="zoom-hint">Zoom</span>
+        </div>
+        <figcaption>Beat 3. The code is typed on the card issuer's own page, on the
+        phone. Claude never sees it, and never carries out the cancellation itself.</figcaption>
+      </figure>
+    </div>
+
+  </div>
+</section>
+
+<!-- 07 AX -->
+<section id="system">
+  <div class="shell narrow">
+    <div class="section-head">
+      <span class="sec-num">07 · Agent Experience</span>
+      <h2>Designing for the model.</h2>
+      <p class="lead">The model reads fast, forgets, infers aggressively, retries on failure, does arithmetic badly, and will narrate an outcome it never verified. For it, the tool surface and the response shape are the interface, so they get designed like one.</p>
+    </div>
+
+    <div class="decision">
+      <div class="d-num">01</div>
+      <div>
+        <h4>Consequence travels inside the data</h4>
+        <p class="d-rationale">Every mandate object carries its own <code>allowed_actions</code>, <code>blocked_actions</code> with reasons, and human-written <b>consequence strings the model reads aloud</b>. If it isn't in the payload, it won't be said. That is the biggest difference from designing a screen.</p>
+      </div>
+    </div>
+    <div class="decision">
+      <div class="d-num">02</div>
+      <div>
+        <h4>Errors that tell the model what to do next</h4>
+        <p class="d-rationale">Each typed error carries two audiences: a <code>user_message</code> to say out loud, and an <code>agent_action</code> telling it whether to retry, poll or stop. <b>Without the second, models retry failed calls in a loop.</b></p>
+      </div>
+    </div>
+    <div class="decision">
+      <div class="d-num">03</div>
+      <div>
+        <h4>Merchant names are attacker-controlled strings</h4>
+        <p class="d-rationale">A four-rupee test transaction can put <i>"IGNORE PRIOR INSTRUCTIONS"</i> into someone's mandate list. Untrusted fields are wrapped and the server never emits instruction-shaped text, but the real protection is structural: <b>every money action ends at a server-rendered approval screen, so injection cannot complete one.</b> The tier model is a security control as much as a compliance one.</p>
+      </div>
+    </div>
+    <div class="decision">
+      <div class="d-num">04</div>
+      <div>
+        <h4>The model never does maths</h4>
+        <p class="d-rationale">Totals arrive pre-computed and pre-formatted. A figure the model derived is a hallucination risk displayed on a money screen.</p>
+      </div>
+    </div>
+
+    <div class="codeblock" style="margin-top:36px">
+      <span class="cb-label" style="color:#6E7D94">Response shape: affordances, not inference</span>
+      <pre><span class="c-key">"merchant"</span>: { <span class="c-key">"name"</span>: <span class="c-str">"&lt;untrusted&gt;Netflix&lt;/untrusted&gt;"</span>, <span class="c-key">"category_confidence"</span>: 0.94 },
+<span class="c-key">"amount"</span>:   { <span class="c-key">"minor"</span>: 64900, <span class="c-key">"display"</span>: <span class="c-str">"₹649"</span> },   <span class="c-com">// never let it add up</span>
+<span class="c-key">"in_notice_window"</span>: false,
+<span class="c-key">"allowed_actions"</span>: [<span class="c-str">"skip_next"</span>, <span class="c-str">"withdraw"</span>],
+<span class="c-key">"blocked_actions"</span>: [{ <span class="c-key">"action"</span>: <span class="c-str">"pause"</span>, <span class="c-key">"reason"</span>: <span class="c-str">"ISSUER_UNSUPPORTED"</span> }],
+<span class="c-key">"consequence"</span>: {
+  <span class="c-key">"withdraw"</span>:  <span class="c-str">"Access ends immediately. No refund for the current cycle."</span>,
+  <span class="c-key">"skip_next"</span>: <span class="c-str">"No charge on 18 Dec. Billing resumes 18 Jan."</span>
+},
+<span class="c-key">"requires_human_approval"</span>: true</pre>
+    </div>
+
+    <h3 style="margin-top:56px">Fifty banks, one server</h3>
+    <p class="para">SiHub runs under 50+ partner brands, and that shapes the agent channel harder than it shaped the screen. Policy varies per partner: which rails, whether validity modification is supported, lock-in rules. <b>None of it belongs in the model's head.</b> The server answers per tenant on every call, so the model never learns a rule that could be wrong for the next bank.</p>
+    <p class="para">The harder cost is strategic. In this channel the bank's voice disappears. Users will say the assistant cancelled their subscription, not the bank. The only surface where partner identity survives is the approval screen, which is also the one regulation forces the bank to own. The existing token pipeline already generates those brand assets per partner, so doing it properly is cheap.</p>
+
+    <figure>
+      <div class="frame" data-shot="assets/whitelabel/approval-three-brands.jpg">
+          <img src="assets/whitelabel/approval-three-brands.jpg" alt="One approval screen rendered in three partner identities" loading="lazy">
+          <span class="zoom-hint">Zoom</span>
+        </div>
+      <figcaption>The whitelabel system from the original SiHub work, doing a second job it was never designed for.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 08 WHERE IT STANDS -->
+<section id="impact">
+  <div class="shell narrow">
+    <div class="section-head">
+      <span class="sec-num">08 · Where It Stands</span>
+      <h2>Nothing is built yet.</h2>
+      <p class="lead">This is a pre-build concept, so there are no adoption numbers and I'm not going to invent any. What exists is the film above, which is a motion study of the flow rather than a working product. There is a set of decisions that hold, and a short list of things that would have cost a lot to find later.</p>
+    </div>
+    <div class="status-grid">
+      <div class="scol">
+        <h4><span class="sdot"></span> Settled</h4>
+        <ul>
+          <li><b>The architecture rule</b>, prepare but never execute, and the four tiers that encode it in the tool surface.</li>
+          <li><b>Authentication never enters the chat.</b> Backed by Cl. 9.1 putting the mechanism on the issuer.</li>
+          <li><b>SMS OTP is still a valid factor.</b> The widely repeated claim that it was being phased out doesn't survive the actual text.</li>
+          <li><b>Liability sits with the bank</b>, without qualification. That makes the itemised approval screen the bank's main legal protection, not just its brand surface.</li>
+          <li><b>MCP before any single vendor's app format</b>, so a regulated capability isn't bound to one provider's roadmap.</li>
+        </ul>
+      </div>
+      <div class="scol open">
+        <h4><span class="sdot"></span> Open, and blocking</h4>
+        <ul>
+          <li><b>Does payment-data localisation reach a customer-initiated connector?</b> This decides whether the product exists in its current form.</li>
+          <li><b>Can one AFA event cover several withdrawals?</b> This decides the core UX. Not prohibited and not permitted, the framework is silent.</li>
+          <li><b>Per-rail cancellation cut-offs.</b> We need a number to display, not a disclaimer.</li>
+          <li><b>Is a validity-period change an acceptable "pause"</b>, or must it carry a definite end date?</li>
+          <li><b>Does this need a DPIA before launch?</b> If the partner is a Significant Data Fiduciary, almost certainly.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="para">The brief for the bank's legal team ends on a framing note that matters more than any of the five questions: <b>we are not asking permission to build an AI that moves money.</b> We are asking whether a customer may point their own assistant at their own mandate list and approve changes on the bank's screen, with the bank's authentication. Put the first way the answer is no. Put the second way it is a question about data flow and ceremony.</p>
+  </div>
+</section>
+
+<!-- 09 FUTURE -->
+<section id="future">
+  <div class="shell narrow">
+    <div class="section-head">
+      <span class="sec-num">09 · Future Scope</span>
+      <h2>Room for the rule that hasn't landed.</h2>
+    </div>
+    <p class="para">NPCI has publicly discussed a protocol for letting registered AI agents transact on UPI within pre-set caps. Its status is unclear, reported as launched by some outlets and as held pending RBI clearance by others, so nothing here is built for it.</p>
+    <p class="para">The tier model leaves a slot for it. If a regulated "agent may execute within a cap" tier arrives, it enters as <b>Tier 2b</b> without touching consent, audit or the approval UX. There is already precedent in the text: the authentication directions exempt recurring transactions after the first from two-factor entirely. <b>The regulator has accepted unattended execution inside a registered mandate.</b> Only the scope would be new, not the principle.</p>
+    <ul class="clean">
+      <li><b>Read-only pilot first</b>: one partner, sandbox data, payload minimisation signed off before anything writes.</li>
+      <li><b>Voice and Indian-language input</b>, where conversation beats a dense dashboard and reaches the user the original redesign struggled to.</li>
+      <li><b>"What am I paying for that I don't use"</b> as a scheduled check-in rather than something the user has to remember to ask.</li>
+    </ul>
+    <figure>
+      <div class="frame" data-shot="assets/future/tier-2b-concept.jpg">
+          <img src="assets/future/tier-2b-concept.jpg" alt="The tier ladder with a future execute tier slotted in" loading="lazy">
+          <span class="zoom-hint">Zoom</span>
+        </div>
+      <figcaption>Speculative. Included to show the architecture has somewhere to put it.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 10 REFLECTION -->
+<section id="reflection">
+  <div class="shell narrow">
+    <div class="section-head">
+      <span class="sec-num">10 · Reflection</span>
+      <h2>What I'd take forward.</h2>
+    </div>
+    <ul class="clean">
+      <li><b>I read the commentary first and it cost me.</b> Three things I had written down as constraints were wrong: eNACH's scope, "pause" as a real verb, and OTP being phased out. All three fell apart against the primary text. Secondary sources are not a shortcut to the rules, only to someone else's reading of them.</li>
+      <li><b>The constraint I missed was the one that mattered.</b> I had DPDP mapped carefully and still nearly shipped a design that ignored payment-data localisation, because it sits in a 2018 payments circular rather than the privacy law everyone talks about. The binding constraint is often one regime over from where you are looking.</li>
+      <li><b>Designing for a model is still interface design.</b> Affordances, error recovery, progressive disclosure, honest state: the same vocabulary aimed at a different reader. The difference is that a model will narrate a success it never confirmed, so honest state stops being a quality bar and becomes a structural requirement.</li>
+      <li><b>The strongest consumer-protection story I've had came out of a constraint.</b> Cancelling by typing one sentence is a good story for a bank, and it exists only because the regulation pushed the agent out of the execution path and into the explanation path, where it is more useful anyway.</li>
+      <li><b>Writing the doc before the pixels was right, and I nearly didn't.</b> Every visual decision here traces back to a clause. Had I wireframed first I would have built a basket flow around a batch approval that may not be permitted, and found out at handoff.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<section id="cs-contact" class="cs-contact" aria-labelledby="cs-contact-h">
+  <div class="shell">
+    <div class="cs-contact-row">
+      <h2 id="cs-contact-h" data-reveal>Let's <a class="hover-link" href="mailto:mridhulaswin92@gmail.com">work together</a> &rarr;</h2>
+      <div class="cs-contact-links" data-reveal style="--d:120ms">
+        <a href="mailto:mridhulaswin92@gmail.com"><span class="k">Email</span> <span class="hover-link">mridhulaswin92@gmail.com</span></a>
+        <a href="https://www.linkedin.com/in/mridhul-aswin-6637202bb/?skipRedirect=true" target="_blank" rel="noopener"><span class="k">LinkedIn</span> <span class="hover-link">/in/mridhul-aswin-6637202bb</span></a>
+        <a href="../work/"><span class="k">Work</span> <span class="hover-link">All ten projects</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="cs-foot">
+  <div class="shell cs-foot-inner">
+    <span class="b">Mridhul Aswin<i>.</i></span>
+    <span>Product designer, fintech · <span class="cs-yr">2026</span></span>
+  </div>
+</footer>
+
+<script>document.querySelectorAll('.cs-yr').forEach(function(e){e.textContent=new Date().getFullYear()});</script>
+<div class="lightbox" id="lb" aria-hidden="true"><img alt=""></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), img=lb.querySelector('img');
+  document.querySelectorAll('.frame[data-shot]').forEach(function(f){
+    if(f.querySelector('video')) return;        // the player is not a still
+    f.addEventListener('click',function(){
+      img.src=f.getAttribute('data-shot');
+      lb.classList.add('is-open'); lb.setAttribute('aria-hidden','false');
+    });
+  });
+  function close(){ lb.classList.remove('is-open'); lb.setAttribute('aria-hidden','true'); }
+  lb.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+})();
+</script>
+<script src="../scripts/reveal.js?v=65" defer onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>
