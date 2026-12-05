@@ -113,6 +113,9 @@ figure{margin:32px 0 0}
 .slot code{font-family:var(--mono);font-size:11px;color:var(--text-3);background:transparent;border:1px dashed var(--border-strong);padding:4px 9px}
 .slot-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px;align-items:start}
 .frame video{display:block;width:100%;height:auto;background:#1f1e1d}
+.film-band{padding-top:40px;border-top:0}
+.film-band figure{margin-top:0}
+
 .lightbox{position:fixed;inset:0;background:rgba(10,10,9,.88);backdrop-filter:blur(8px);z-index:200;display:none;align-items:center;justify-content:center;padding:32px;cursor:zoom-out}
 .lightbox.is-open{display:flex}
 .lightbox img{max-width:94vw;max-height:92vh;border-radius:var(--r-l);box-shadow:0 30px 60px rgba(0,0,0,.45)}
@@ -252,6 +255,27 @@ figcaption{font-size:12.5px;color:var(--text-3);margin-top:12px;line-height:1.55
     </div>
   </div>
 </header>
+
+<!-- THE FILM -->
+<section id="film" class="film-band">
+  <div class="shell narrow">
+  <figure>
+        <div class="frame" data-shot="assets/demo/still-list.jpg">
+          <video src="assets/demo/sihub-for-agents-demo.mp4"
+                 poster="assets/demo/poster.jpg" controls preload="none"
+                 playsinline width="1920" height="1080"></video>
+        </div>
+        <figcaption class="vidcap">
+          <span class="runtime">1:01</span>
+          <span><b>The whole journey, end to end.</b> Asking the question, finding the
+          connector in the plugin directory, the listing, sign-up, the permission grant,
+          the answer, and the cancellation approved on the issuer's own page. Rendered
+          from code: SVG per frame, no editor, no timeline.</span>
+        </figcaption>
+      </figure>
+  </div>
+</section>
+
 
 <!-- 01 OVERVIEW -->
 <section id="overview">
@@ -435,21 +459,6 @@ figcaption{font-size:12.5px;color:var(--text-3);margin-top:12px;line-height:1.55
         <p class="d-rationale">One itemised approval for the whole basket, on the bank's screen, with the bank's authentication. Six separate OTP ceremonies would make this worse than the app and leave users stranded half-cancelled. <b>Whether one AFA event can cover several withdrawals is still open, and it decides this beat.</b> The approval screen is built itemised and server-rendered either way, so batching stays a config flag.</p>
       </div>
     </div>
-
-    <figure>
-      <div class="frame" data-shot="assets/demo/still-list.jpg">
-        <video src="assets/demo/sihub-for-agents-demo.mp4"
-               poster="assets/demo/poster.jpg" controls preload="none"
-               playsinline width="1920" height="1080"></video>
-      </div>
-      <figcaption class="vidcap">
-        <span class="runtime">1:01</span>
-        <span><b>The whole journey, end to end.</b> Asking the question, finding the
-        connector in the plugin directory, the listing, sign-up, the permission grant,
-        the answer, and the cancellation approved on the issuer's own page. Rendered
-        from code: SVG per frame, no editor, no timeline.</span>
-      </figcaption>
-    </figure>
 
     <div class="slot-grid">
       <figure>
