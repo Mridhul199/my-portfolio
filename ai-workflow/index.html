@@ -251,6 +251,18 @@ footer .shell{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px
 .codeblock .s{color:#FFD79A}
 .code-cap{font-size:12px;color:var(--text-3);margin-top:10px}
 
+/* Video figures: real captures of the running pages, played inline */
+.vid{position:relative;border:1px solid var(--border);border-radius:var(--r-2xl);background:var(--surface);overflow:hidden;box-shadow:var(--sh-2)}
+.vid video{display:block;width:100%;height:auto;background:var(--surface)}
+.vid-label{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;color:var(--orange)}
+.vid-label .rec{width:7px;height:7px;border-radius:50%;background:currentColor}
+.vid-btn{position:absolute;right:12px;top:12px;z-index:3;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:11px;font-weight:600;color:#fff;background:rgba(13,21,38,.62);backdrop-filter:blur(4px);border:none;padding:6px 11px;border-radius:999px;cursor:pointer;opacity:0;transition:opacity 160ms}
+.vid:hover .vid-btn,.vid-btn:focus-visible{opacity:1}
+.vid-grid{display:grid;grid-template-columns:1fr .62fr;gap:16px;margin-top:28px;align-items:start}
+@media(max-width:760px){.vid-grid{grid-template-columns:1fr}}
+.vid-cap{font-size:12px;color:var(--text-3);margin-top:10px;line-height:1.5}
+@media(prefers-reduced-motion:reduce){.vid video{display:block}}
+
 /* Lightbox */
 .lightbox{position:fixed;inset:0;background:rgba(13,21,38,.82);backdrop-filter:blur(8px);z-index:100;display:none;align-items:center;justify-content:center;padding:32px;cursor:zoom-out}
 .lightbox.is-open{display:flex}
@@ -356,7 +368,7 @@ footer .shell{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px
         <div class="pcard ok"><span class="tag">01 &middot; Loop</span><h4>Figma, read not guessed</h4><p>Screens are drawn by hand. An agent reads the file's real geometry, variants and tokens instead of eyeballing a PNG.</p></div>
         <div class="pcard ok"><span class="tag">02 &middot; Skills</span><h4>Procedures, not prompts</h4><p>The instructions that worked got packaged as reusable skills, so the next screen starts where the last one ended.</p></div>
         <div class="pcard ok"><span class="tag">03 &middot; Iterations</span><h4>A cycle you can throw away</h4><p>Short loops, cheap to discard. The cost of being wrong dropped far enough to be wrong on purpose.</p></div>
-        <div class="pcard ok"><span class="tag">04 &middot; Motion</span><h4>Written, not dragged</h4><p>Motion lives in <code>requestAnimationFrame</code>, with real numbers, instead of in a prototyping tool nobody can ship.</p></div>
+        <div class="pcard ok"><span class="tag">04 &middot; Motion</span><h4>Written, not dragged</h4><p>Motion lives in <code>requestAnimationFrame</code>, with real numbers, instead of in a prototyping tool nobody can ship. Three clips below play the real thing.</p></div>
         <div class="pcard ok"><span class="tag">05 &middot; Handoff</span><h4>The prototype is the spec</h4><p>Every element carries the name and variant of its design-system component, inspectable in DevTools.</p></div>
         <div class="pcard ok"><span class="tag">06 &middot; Versioning</span><h4>What changed since your build</h4><p>A version picker filters the prototype to the screens that existed in each build, with New and Updated badges.</p></div>
       </div>
@@ -744,6 +756,17 @@ footer .shell{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px
         step of the story, every tile picks a new angle on its own rail and glides there, while its
         icon is swapped mid-flight.</p>
       </div>
+      <figure style="margin-top:28px">
+        <div class="vid-label"><span class="rec"></span> Captured from the live page</div>
+          <div class="vid">
+          <button class="vid-btn" type="button" data-vid-toggle aria-label="Pause this clip">Pause</button>
+          <video src="assets/video/orbit.mp4" poster="assets/video/orbit-poster.jpg"
+                 width="1108" height="1052" muted loop playsinline preload="none"
+                 aria-label="Three tiles glide to new bearings along three concentric rails while comets of light travel the rails and the card stack advances"></video>
+        </div>
+        <figcaption>Fifteen seconds, running. Tiles glide to new bearings, icons swap mid-flight, comets run the rails, the stack advances a slot.</figcaption>
+      </figure>
+
       <div class="ba-grid">
         <div class="ba-col">
           <div class="ba-label"><span class="bdot"></span> Step n</div>
@@ -843,6 +866,38 @@ c.el.style.opacity = Math.sin(Math.PI * u).toFixed(3);</pre></div>
       <div class="decision">
         <div class="d-num">01</div>
         <div><h4>Name things for the next reader, who is a machine.</h4><p class="d-rationale">Half of working well with an agent is giving it unambiguous handles. <code>data-section="09-pricing"</code> is a handle. "The bit with the orange cards" is not. <b>Why it matters:</b> the same naming discipline that makes a Figma file handoff-ready makes a codebase agent-ready. It is one habit, not two.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="motion-product">
+    <div class="shell narrow">
+      <div class="section-head">
+        <span class="sec-num">Motion &middot; In the product</span>
+        <h2>The prototype moves like the app.</h2>
+        <p class="lead">Both recorded from the prototype, at the speed they run.</p>
+      </div>
+      <div class="vid-grid">
+        <div>
+          <div class="vid-label"><span class="rec"></span> Sign up &middot; verify</div>
+          <div class="vid">
+            <button class="vid-btn" type="button" data-vid-toggle aria-label="Pause this clip">Pause</button>
+            <video src="assets/video/otp.mp4" poster="assets/video/otp-poster.jpg"
+                   width="530" height="770" muted loop playsinline preload="none"
+                   aria-label="The sign-up form: Send OTP becomes Sending OTP with a spinner, the code field appears, six digits are entered and the button confirms Email verified before the password step"></video>
+          </div>
+          <p class="vid-cap">One button, five states &mdash; Send OTP, Sending, Verify, Verifying, Email verified. The email locks and gains <em>Change email</em> instead of vanishing.</p>
+        </div>
+        <div>
+          <div class="vid-label"><span class="rec"></span> Send a reminder</div>
+          <div class="vid">
+            <button class="vid-btn" type="button" data-vid-toggle aria-label="Pause this clip">Pause</button>
+            <video src="assets/video/reminder.mp4" poster="assets/video/reminder-poster.jpg"
+                   width="566" height="1268" muted loop playsinline preload="none"
+                   aria-label="Tapping Send reminder opens a full-screen cream state, a paper plane rises through streaks and flies off to a dot that becomes a green tick reading Reminder sent, then the card gains a sent badge and collapses out of the carousel"></video>
+          </div>
+          <p class="vid-cap">Full-screen for a one-way action: plane, tick, back to the dashboard. The card takes its badge, waits, then collapses out of the queue.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -1278,6 +1333,46 @@ c.el.style.opacity = Math.sin(Math.PI * u).toFixed(3);</pre></div>
   </section>
 
 </main>
+
+<script>
+/* Clips play only while they are on screen, and never on their own when the
+   visitor has asked for reduced motion. Each one can be paused by hand. */
+(function(){
+  var vids = [].slice.call(document.querySelectorAll('.vid video'));
+  if (!vids.length) return;
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function label(v){
+    var b = v.parentNode.querySelector('[data-vid-toggle]');
+    if (!b) return;
+    var playing = !v.paused && !v.ended;
+    b.textContent = playing ? 'Pause' : 'Play';
+    b.setAttribute('aria-label', (playing ? 'Pause' : 'Play') + ' this clip');
+  }
+  vids.forEach(function(v){
+    v.setAttribute('preload', calm ? 'metadata' : 'none');
+    v.addEventListener('play', function(){ label(v); });
+    v.addEventListener('pause', function(){ label(v); });
+    label(v);
+  });
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-vid-toggle]');
+    if (!b) return;
+    var v = b.parentNode.querySelector('video');
+    if (!v) return;
+    if (v.paused) { v.dataset.hold = ''; v.play().catch(function(){}); }
+    else { v.dataset.hold = '1'; v.pause(); }
+  });
+  if (calm || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      var v = en.target;
+      if (en.isIntersecting) { if (!v.dataset.hold) v.play().catch(function(){}); }
+      else v.pause();
+    });
+  }, { threshold: 0.35 });
+  vids.forEach(function(v){ io.observe(v); });
+})();
+</script>
 
 <!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox" role="dialog" aria-hidden="true"><img id="lightbox-img" alt=""></div>
