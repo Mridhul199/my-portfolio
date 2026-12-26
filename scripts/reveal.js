@@ -62,17 +62,34 @@
     list.forEach(function (t) { t.classList.add('is-in'); });
   }
 
-  /* nav gains a denser background once the page is scrolled */
+  /* The bar draws in once the page is scrolled. The state is derived from
+     the scroll position rather than from the observer's callback alone:
+     a first callback that lands before layout, a scroll restored on a
+     history navigation, or a return through the back/forward cache would
+     all otherwise leave the bar compact while sitting at the top. The
+     observer is just how we hear about the change. */
   function navSentinel() {
     var nav = document.querySelector('[data-nav]');
-    if (!nav || !hasIO) return;
+    if (!nav) return;
+    function sync() {
+      nav.classList.toggle('is-scrolled', (window.scrollY || window.pageYOffset || 0) > 4);
+    }
+    sync();
+    /* nothing animates on the first paint, so an entry that starts
+       scrolled is simply right rather than seen widening into place */
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        document.documentElement.classList.add('nav-ready');
+      });
+    });
+    addEventListener('scroll', sync, { passive: true });
+    addEventListener('pageshow', sync);
+    if (!hasIO) return;
     var s = document.createElement('div');
     s.setAttribute('aria-hidden', 'true');
     s.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:1px;pointer-events:none';
     document.body.appendChild(s);
-    new IntersectionObserver(function (es) {
-      nav.classList.toggle('is-scrolled', !es[0].isIntersecting);
-    }, { threshold: 0 }).observe(s);
+    new IntersectionObserver(sync, { threshold: 0 }).observe(s);
   }
 
   /* ------------------------------------------------------------
