@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png"/>
 <link rel="preload" href="../assets/fonts/switzer-800.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="../assets/fonts/switzer-500.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="stylesheet" href="../styles/type.css?v=70"/>
+<link rel="stylesheet" href="../styles/type.css?v=71"/>
 <style>
 :root{
   --bg:#EAEBE5; --surface:#FFFFFF; --text-1:#000000; --text-2:#5A5C55; --text-3:#8A8C83;
@@ -36,16 +36,14 @@ a:hover{text-decoration:underline}
 .shell{max-width:var(--maxw);margin:0 auto;padding:0 28px}
 
 /* bridge */
-.bridge{position:sticky;top:0;z-index:50;background:rgba(234,235,229,.82);
-  -webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px);
-  border-bottom:1px solid var(--border)}
-.bridge-in{display:flex;align-items:center;justify-content:space-between;height:52px}
+.bridge{position:sticky;top:0;z-index:50}
+.bridge-in{display:flex;align-items:center;justify-content:space-between}
 .bridge a.back{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--text-1)}
 .bridge a.back:hover{color:var(--accent);text-decoration:none}
 .bridge a.back svg{width:15px;height:15px;stroke:var(--accent)}
 .print-btn{font:inherit;font-size:12.5px;font-weight:500;color:var(--text-1);background:transparent;
   border:1px solid var(--border-2);border-radius:999px;padding:8px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
-.print-btn{text-decoration:none}
+.print-btn{text-decoration:none;margin-top:20px}
 .print-btn:hover{border-color:var(--text-2);text-decoration:none}
 .print-btn svg{width:14px;height:14px;stroke:currentColor;fill:none}
 
@@ -100,17 +98,44 @@ ul.bul li a:hover{text-decoration-style:solid}
 
 /* PRINT: clean light résumé for Save-as-PDF, structured for ATS parsing, 1 page */
 /* ---- shell parity: same nav links, hover sweep and close as the rest ---- */
-.bridge{background:rgba(234,235,229,.82);-webkit-backdrop-filter:saturate(180%) blur(14px);
-  backdrop-filter:saturate(180%) blur(14px)}
-.bridge-in{height:72px;gap:20px}
+.bridge{padding:12px 28px;background:none;border-bottom:0}
+.bridge-in{
+  max-width:1280px;min-height:60px;gap:20px;
+  padding:8px 8px 8px 20px;border-radius:16px;
+  background:rgba(255,255,255,.86);
+  -webkit-backdrop-filter:saturate(180%) blur(16px);
+  backdrop-filter:saturate(180%) blur(16px);
+  border:1px solid rgba(17,18,22,.07);
+  box-shadow:0 1px 2px rgba(16,18,22,.04),0 14px 30px -18px rgba(16,18,22,.30);
+  transition:background .25s ease,border-color .25s ease,box-shadow .25s ease,
+             max-width .5s cubic-bezier(.16,1,.3,1),padding .5s cubic-bezier(.16,1,.3,1);
+}
+.bridge.is-scrolled .bridge-in{
+  max-width:1000px;padding-left:16px;
+  background:rgba(255,255,255,.95);
+  box-shadow:0 1px 2px rgba(16,18,22,.05),0 18px 36px -20px rgba(16,18,22,.36);
+}
+.bridge-ctx{font-family:var(--mono);font-size:11px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--text-3)}
 .back .brand-mark{height:21px;width:auto;flex:none;color:var(--text-1)}
 .hover-link{display:inline;background-image:linear-gradient(currentColor,currentColor);
   background-repeat:no-repeat;background-position:100% 100%;background-size:0 2px;padding-bottom:2px;
   transition:background-size .3s ease-in-out,color .15s ease}
 .hover-link:hover,.hover-link:focus-visible{background-position:0 100%;background-size:100% 2px}
-.cs-nav-links{display:flex;gap:clamp(16px,2vw,28px);align-items:center;margin-left:auto;margin-right:20px}
-.cs-nav-links a{font-weight:700;font-size:14px;letter-spacing:-.01em;color:var(--text-1)}
-.cs-nav-links a.cta{color:var(--accent)}
+.cs-nav-links{display:flex;gap:clamp(14px,1.7vw,28px);align-items:center;margin-left:auto}
+.cs-nav-links a{font-weight:600;font-size:14.5px;letter-spacing:-.01em;color:var(--text-3)}
+.cs-nav-links a:not(.cta):hover{color:var(--text-1)}
+.cs-nav-links a.is-current{color:var(--text-1)}
+.cs-nav-links a.cta{
+  position:relative;margin-left:10px;
+  padding:11px 18px;border-radius:11px;
+  font-weight:700;color:#fff;background:var(--text-1);
+}
+.cs-nav-links a.cta::before{
+  content:"";position:absolute;left:-12px;top:50%;transform:translateY(-50%);
+  width:1px;height:22px;background:rgba(17,18,22,.14);
+}
+.cs-nav-links a.cta:hover{opacity:.88;color:#fff;text-decoration:none}
 .cs-contact{background:var(--text-1);color:var(--bg);padding:clamp(64px,8vw,104px) 0;margin-top:56px}
 .cs-contact-row{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:32px;
   max-width:var(--maxw);margin:0 auto;padding:0 28px}
@@ -133,7 +158,11 @@ ul.bul li a:hover{text-decoration-style:solid}
    ladder the case studies use, so the two headers now behave alike. */
 @media(max-width:760px){
   .shell{padding:0 20px}
-  .bridge-in{height:56px;gap:12px}
+  .bridge{padding:10px 20px}
+  .bridge-in{min-height:54px;gap:12px;padding:7px 7px 7px 14px;border-radius:14px}
+  .bridge-ctx{display:none}
+  .cs-nav-links a.cta{padding:9px 14px;margin-left:7px}
+  .cs-nav-links a.cta::before{left:-9px;height:18px}
   .back{font-size:14px;white-space:nowrap;flex:none}
   .back > svg:first-child{display:none}
   .back .brand-mark{height:19px}
@@ -144,7 +173,7 @@ ul.bul li a:hover{text-decoration-style:solid}
      underline off the bottom of the padding box: padding here would
      drop the sweep 14px clear of the word. */
   .cs-nav-links a::after{content:"";position:absolute;left:-4px;right:-4px;top:-15px;bottom:-15px}
-  .print-btn{padding:7px 12px;font-size:12px;gap:6px;white-space:nowrap;flex:none}
+  .print-btn{padding:7px 12px;font-size:12px;gap:6px;white-space:nowrap}
   .print-btn svg{width:13px;height:13px}
   .contacts{font-size:12px;line-height:1.75}
 }
@@ -184,7 +213,7 @@ ul.bul li a:hover{text-decoration-style:solid}
 </head>
 <body>
 
-<nav class="bridge" aria-label="Portfolio">
+<nav class="bridge" data-nav aria-label="Portfolio">
   <div class="shell bridge-in">
     <a class="back" href="../" aria-label="Back to Mridhul Aswin portfolio home">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
@@ -195,15 +224,13 @@ ul.bul li a:hover{text-decoration-style:solid}
         </svg>
       <span class="brand-name">Mridhul Aswin</span>
     </a>
+    <span class="bridge-ctx">Résumé</span>
     <nav class="cs-nav-links" aria-label="Primary">
       <a class="hover-link" href="../about/">About</a>
       <a class="hover-link" href="../work/">Work</a>
+      <a class="hover-link is-current" href="./" aria-current="page">Résumé</a>
       <a class="hover-link cta" href="#cs-contact">Contact</a>
     </nav>
-    <a class="print-btn" href="../assets/Mridhul_Aswin_Resume.pdf" download="Mridhul_Aswin_Resume.pdf">
-      <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-      Download PDF
-    </a>
   </div>
 </nav>
 
@@ -215,6 +242,10 @@ ul.bul li a:hover{text-decoration-style:solid}
     <div class="contacts">
       <a href="tel:+919167575167" style="white-space:nowrap">+91 91675 75167</a><span class="sep">·</span><a href="mailto:mridhulaswin92@gmail.com">mridhulaswin92@gmail.com</a><span class="sep">·</span><a href="https://www.linkedin.com/in/mridhul-aswin-6637202bb/?skipRedirect=true" target="_blank" rel="noopener">linkedin.com/in/mridhul-aswin-6637202bb</a><span class="sep">·</span><a href="https://mridhul199.github.io/my-portfolio/">mridhul199.github.io/my-portfolio</a>
     </div>
+    <a class="print-btn" href="../assets/Mridhul_Aswin_Resume.pdf" download="Mridhul_Aswin_Resume.pdf">
+      <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+      Download PDF
+    </a>
   </header>
 
   <section class="r">
@@ -283,5 +314,20 @@ ul.bul li a:hover{text-decoration-style:solid}
   </div>
 </section>
 
+<script>
+/* the one bit of script on this page: the same sentinel the rest of the
+   site uses, so the header draws in on the first scroll here too. */
+(function(){
+  var n=document.querySelector('[data-nav]');
+  if(!n||!('IntersectionObserver' in window))return;
+  var p=document.createElement('div');
+  p.setAttribute('aria-hidden','true');
+  p.style.cssText='position:absolute;top:0;left:0;width:1px;height:1px;pointer-events:none';
+  document.body.appendChild(p);
+  new IntersectionObserver(function(e){
+    n.classList.toggle('is-scrolled',!e[0].isIntersecting);
+  },{threshold:0}).observe(p);
+})();
+</script>
 </body>
 </html>
