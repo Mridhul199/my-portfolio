@@ -329,8 +329,8 @@ section{padding:var(--pad-y) 0}
   mix-blend-mode:darken;
   transition:transform .7s var(--ease);
 }
-.work-card:hover .work-cover img,
-.work-item.is-active .work-cover img{transform:scale(1.02)}
+.work-card:hover .work-cover:not([data-frame]) img,
+.work-item.is-active .work-cover:not([data-frame]) img{transform:scale(1.02)}
 .work-cover .ph{
   position:absolute;inset:0;display:none;align-items:center;justify-content:center;
   font-family:var(--mono);font-size:11px;color:var(--ink-4);
@@ -375,7 +375,11 @@ section{padding:var(--pad-y) 0}
      a var() that is undefined on the element using it invalidates the
      whole transform, which is how the phone's hardware overlay ended
      up untransformed and parked at the bottom-right corner. */
-  --tilt:rotateY(-9deg) rotateX(2.5deg) rotate(-1deg);
+  /* front-on, and one shared pose for every device: the hover is a
+     lift and the smallest recline, identical for laptop, phone and
+     stage so a column of them moves as one set. */
+  --tilt:none;
+  --ty:0px;--rx:0deg;--sc:1;
   display:flex;align-items:center;justify-content:center;
   padding:var(--pad);
   perspective:1400px;
@@ -386,78 +390,53 @@ section{padding:var(--pad-y) 0}
   mix-blend-mode:normal;
   width:auto;height:auto;max-width:100%;max-height:100%;
   object-fit:cover;object-position:top center;
-  transform:translateY(var(--lift)) var(--tilt) scale(var(--dev));
-  transform-origin:50% 55%;
-  transition:transform .7s var(--ease);
+  transform:translateY(var(--ty)) rotateX(var(--rx)) scale(var(--sc));
+  transform-origin:50% 100%;
+  transition:transform .55s var(--ease);
 }
 /* the generic hover rule is scale-only, which would drop the tilt —
    these carry both, and out-specify it */
-.work-card:hover .work-cover[data-frame] img,
-.work-item.is-active .work-cover[data-frame] img{
-  transform:translateY(var(--lift)) var(--tilt) scale(calc(var(--dev) + .035));
-}
-/* the deck and hinge are positioned in lid units, so they have to
-   follow the lid's hover scale or the machine comes apart */
-.work-card:hover .work-cover[data-frame="laptop"]::after,
-.work-item.is-active .work-cover[data-frame="laptop"]::after{
-  transform:translate(-50%,calc(-50% + var(--lift))) var(--tilt) scale(calc(var(--dev) + .035))
-            translateY(50%) rotateX(-75deg) translateY(50%);
-}
-.work-card:hover .work-cover[data-frame="laptop"]::before,
-.work-item.is-active .work-cover[data-frame="laptop"]::before{
-  transform:translate(-50%,calc(-50% + var(--lift))) var(--tilt) scale(calc(var(--dev) + .035)) translateY(1.5%);
+.work-card:hover .work-cover[data-frame],
+.work-item.is-active .work-cover[data-frame]{
+  --ty:-10px;--rx:-2.5deg;--sc:1.015;
 }
 
-/* web: a laptop, built as an actual hinged machine rather than a
-   screenshot with a bar under it.
-
-   The lid is the img. The base is ::after: a box the same size as the
-   lid, swung down about the hinge and laid almost flat, so the page's
-   own perspective foreshortens it into a deck that recedes. That is
-   also the depth control — the base is lid-deep in its own plane and
-   it is the rotation, not a height, that decides how much of it you
-   see. Keeping it lid-sized is deliberate: percentages inside
-   translate() resolve against the element's own box, so a base that
-   matches the lid can be positioned in lid units and the two cannot
-   drift apart under the tilt or the hover scale.
-
-   ::before is the hinge, a dark seam at the joint that stops the lid
-   and deck reading as one folded sheet. */
-.work-cover[data-frame="laptop"]{position:relative;transform-style:preserve-3d;--dev:.84;--lift:-7%}
+/* web: a laptop drawn front-on, the way a product mockup is. The lid is
+   the img; the base is ::after, a shallow silver slab laid under it as a
+   second flex item, so the two are stacked by the layout rather than
+   positioned against each other in percentages that resolve against
+   different boxes. Front-on and not turned: ten of these stacked down
+   the page should read as one set, not ten camera angles. */
+.work-cover[data-frame="laptop"]{
+  position:relative;transform-style:preserve-3d;
+  flex-direction:column;align-items:center;justify-content:center;
+  --pad:clamp(18px,4%,40px);
+  --tilt:none;
+  /* the pose. Shared by lid and base, same function order in both
+     states so the transition interpolates instead of jumping. */
+  --ty:0px;--rx:0deg;--sc:1;
+}
 .work-cover[data-frame="laptop"] img{
   aspect-ratio:16/10;width:100%;
-  border:8px solid #15171b;border-bottom-width:14px;
-  border-radius:11px 11px 4px 4px;
-  box-shadow:0 0 0 1px var(--rim);
+  border:7px solid #15171b;border-bottom-width:15px;
+  border-radius:12px 12px 4px 4px;
+  box-shadow:0 0 0 1px var(--rim),0 24px 44px -26px rgba(0,0,0,.55);
+  /* the hinge: the lid turns about its own bottom edge and the base
+     about its top, so a tilt leaves the joint closed */
+  transform-origin:50% 100%;
+  transform:translateY(var(--ty)) rotateX(var(--rx)) scale(var(--sc));
+  transition:transform .55s var(--ease);
 }
-.work-cover[data-frame="laptop"]::after,
-.work-cover[data-frame="laptop"]::before{
-  content:"";position:absolute;left:50%;top:50%;
-  width:calc(100% - 2 * var(--pad));aspect-ratio:16/10;
-  transform-origin:50% 55%;
+.work-cover[data-frame="laptop"]::after{
+  content:"";display:block;width:106%;aspect-ratio:400/12;
+  background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20400%2012%27%20preserveAspectRatio%3D%27none%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23d3d8df%27%2F%3E%3Cstop%20offset%3D%27.34%27%20stop-color%3D%27%23aeb4bd%27%2F%3E%3Cstop%20offset%3D%27.72%27%20stop-color%3D%27%23848a94%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23555a63%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%27M0%201.4%20Q0%200%201.6%200%20H398.4%20Q400%200%20400%201.4%20L394%2010.4%20Q393.4%2012%20391.6%2012%20H8.4%20Q6.6%2012%206%2010.4%20Z%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Cpath%20d%3D%27M168%200%20H232%20V2.4%20Q232%204%20230.2%204%20H169.8%20Q168%204%20168%202.4%20Z%27%20fill%3D%27%236b7079%27%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat;
+  filter:drop-shadow(0 13px 16px rgba(0,0,0,.42));
+  transform-origin:50% 0;
+  transform:translateY(var(--ty)) rotateX(var(--rx)) scale(var(--sc));
+  transition:transform .55s var(--ease);
   pointer-events:none;
 }
-/* the deck. translateY(50%) walks from the lid's centre to its bottom
-   edge, rotateX lays the slab down, the second translateY(50%) pushes
-   it away along its own, now almost horizontal, plane. */
-.work-cover[data-frame="laptop"]::after{
-  /* light at the hinge, falling away to the front edge: the deck is
-     catching the same top light the lid is. Without that fall-off it
-     disappears into a dark page and the machine reads as a tablet. */
-  background:linear-gradient(180deg,#515864 0%,#2A3039 38%,#15181E 100%);
-  border-radius:3px 3px 9px 9px;
-  box-shadow:0 0 0 1px var(--rim);
-  transform:translate(-50%,calc(-50% + var(--lift))) var(--tilt) scale(var(--dev))
-            translateY(50%) rotateX(-75deg) translateY(50%);
-}
-/* the hinge seam, sitting just under the lid's bottom edge */
-.work-cover[data-frame="laptop"]::before{
-  z-index:2;height:auto;
-  border-bottom:3px solid #0B0D10;
-  border-radius:0 0 4px 4px;
-  transform:translate(-50%,calc(-50% + var(--lift))) var(--tilt) scale(var(--dev)) translateY(1.5%);
-}
-
+.work-cover[data-frame="laptop"]::before{content:none}
 /* the shot already contains its own device shell, so the stage supplies
    only the ground, the tilt and the contact shadow */
 .work-cover[data-frame="stage"] img{
@@ -472,7 +451,7 @@ section{padding:var(--pad-y) 0}
   border:7px solid #15171b;border-radius:26px;
   box-shadow:0 30px 54px -22px rgba(0,0,0,.55),0 0 0 1px var(--rim);
 }
-.work-cover[data-frame="phone"] > .ph{position:static;transform:var(--tilt,none)}
+.work-cover[data-frame="phone"] > .ph{position:static}
 /* the phone's hardware, as one overlay sized exactly like the device
    and carrying the same transform: the island, its camera, and the
    volume/wake buttons on the rails. A bare bezel reads as a slab; the
@@ -490,13 +469,10 @@ section{padding:var(--pad-y) 0}
   max-width:calc(100% - 2 * var(--pad));
   max-height:calc(100% - 2 * var(--pad));
   background:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2090%20170'%20preserveAspectRatio%3D'none'%3E%3Crect%20x%3D'34'%20y%3D'6.2'%20width%3D'22'%20height%3D'5.2'%20rx%3D'2.6'%20fill%3D'%230A0B0D'%2F%3E%3Ccircle%20cx%3D'52.6'%20cy%3D'8.8'%20r%3D'1.5'%20fill%3D'%23161A22'%2F%3E%3Crect%20x%3D'0'%20y%3D'40'%20width%3D'1.5'%20height%3D'7'%20rx%3D'.75'%20fill%3D'%232B3039'%2F%3E%3Crect%20x%3D'0'%20y%3D'52'%20width%3D'1.5'%20height%3D'12'%20rx%3D'.75'%20fill%3D'%232B3039'%2F%3E%3Crect%20x%3D'0'%20y%3D'68'%20width%3D'1.5'%20height%3D'12'%20rx%3D'.75'%20fill%3D'%232B3039'%2F%3E%3Crect%20x%3D'88.5'%20y%3D'56'%20width%3D'1.5'%20height%3D'19'%20rx%3D'.75'%20fill%3D'%232B3039'%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat;
-  transform:translate(-50%,calc(-50% + var(--lift))) var(--tilt) scale(var(--dev));
-  transform-origin:50% 55%;
+  transform:translate(-50%,-50%) translateY(var(--ty)) rotateX(var(--rx)) scale(var(--sc));
+  transform-origin:50% 50%;
+  transition:transform .55s var(--ease);
   pointer-events:none;
-}
-.work-card:hover .work-cover[data-frame="phone"]::after,
-.work-item.is-active .work-cover[data-frame="phone"]::after{
-  transform:translate(-50%,calc(-50% + var(--lift))) var(--tilt) scale(calc(var(--dev) + .035));
 }
 
 /* .ph is normally revealed by an image's onerror. A card whose shot has
@@ -504,17 +480,16 @@ section{padding:var(--pad-y) 0}
 .work-cover > .ph:only-child{display:flex}
 
 @media(max-width:767px){
-  .work-cover[data-frame]{--tilt:rotateY(-5deg) rotate(-.5deg)}
-  .work-cover[data-frame="laptop"] img{border-width:6px;border-bottom-width:10px;border-radius:9px 9px 3px 3px}
-  .work-cover[data-frame="laptop"]::after{border-radius:2px 2px 7px 7px}
-  .work-cover[data-frame="laptop"]::before{border-bottom-width:2px}
+  .work-cover[data-frame="laptop"] img{border-width:6px;border-bottom-width:11px;border-radius:9px 9px 3px 3px}
   .work-cover[data-frame="phone"] img,
   .work-cover[data-frame="phone"] > .ph{border-width:5px;border-radius:20px}
 }
 @media(prefers-reduced-motion:reduce){
   /* the base and lid-dent declare --tilt on themselves, so clearing it
      on the img alone would leave them turned while the lid sat square */
-  .work-cover[data-frame]{--tilt:none}
+  .work-cover[data-frame="laptop"]::after{transition:none}
+  .work-card:hover .work-cover[data-frame],
+  .work-item.is-active .work-cover[data-frame]{--ty:0px;--rx:0deg;--sc:1}
 }
 
 .work-body{position:relative;z-index:2;padding:clamp(22px,2.2vw,32px) 0 0}
