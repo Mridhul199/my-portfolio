@@ -33,7 +33,7 @@
   --r-card:8px;
   --r-pill:999px;
 
-  --nav-h:72px;
+  --nav-h:84px;
   --ease:cubic-bezier(.16,1,.3,1);
 }
 
@@ -108,16 +108,30 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .work-item.is-active .hover-link{background-position:0 100%;background-size:100% 2px}
 
 /* ---------- nav ---------- */
+/* the header floats as a card rather than a full-bleed bar: the page's
+   own ground runs down both sides of it, which is what sets it off the
+   hero, so it needs no rule under it. --nav-h stays the whole block,
+   padding included, because other sticky offsets are measured from it. */
 .nav{
   position:sticky;top:0;z-index:100;
-  background:rgba(234,235,229,.78);
-  -webkit-backdrop-filter:saturate(180%) blur(14px);
-  backdrop-filter:saturate(180%) blur(14px);
-  border-bottom:1px solid transparent;
-  transition:background .25s ease,border-color .25s ease;
+  padding:12px var(--gutter);
+  background:none;border-bottom:0;
 }
-.nav.is-scrolled{background:rgba(234,235,229,.92);border-bottom-color:var(--border)}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h);gap:20px}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  min-height:60px;padding:8px 8px 8px 20px;
+  border-radius:16px;
+  background:rgba(255,255,255,.86);
+  -webkit-backdrop-filter:saturate(180%) blur(16px);
+  backdrop-filter:saturate(180%) blur(16px);
+  border:1px solid rgba(17,18,22,.07);
+  box-shadow:0 1px 2px rgba(16,18,22,.04),0 14px 30px -18px rgba(16,18,22,.30);
+  transition:background .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.nav.is-scrolled .nav-inner{
+  background:rgba(255,255,255,.95);
+  box-shadow:0 1px 2px rgba(16,18,22,.05),0 18px 36px -20px rgba(16,18,22,.36);
+}
 /* The supplied mark is white + #FF1010, drawn for a dark ground. The
    white paths are inlined as currentColor so they take --ink — black
    on bone, white once the work section flips dark — and the red uses
@@ -132,9 +146,21 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   transition:color .4s ease-in-out;
 }
 .brand .pip{color:var(--accent)}
-.nav-links{display:flex;gap:clamp(16px,2vw,32px);align-items:center}
-.nav-links a{font-weight:700;font-size:14px;letter-spacing:-.01em}
-.nav-links a.cta{color:var(--accent)}
+.nav-links{display:flex;gap:clamp(14px,1.7vw,28px);align-items:center}
+.nav-links a{font-weight:600;font-size:14.5px;letter-spacing:-.01em;color:var(--ink-3)}
+.nav-links a:not(.cta):hover{color:var(--ink)}
+/* the one action, carried as a solid key rather than a coloured word,
+   and fenced off the reading links by a hairline */
+.nav-links a.cta{
+  position:relative;margin-left:10px;
+  padding:11px 18px;border-radius:11px;
+  font-weight:700;color:var(--bone);background:var(--ink);
+}
+.nav-links a.cta::before{
+  content:"";position:absolute;left:-12px;top:50%;transform:translateY(-50%);
+  width:1px;height:22px;background:rgba(17,18,22,.14);
+}
+.nav-links a.cta:hover{opacity:.88}
 
 /* ---------- section rhythm ---------- */
 section{padding:var(--pad-y) 0}
@@ -853,8 +879,13 @@ body,
 }
 
 /* the nav's tint is hardcoded bone, so it needs its own pair */
-.is-dark .nav{background:rgba(30,30,30,.78)}
-.is-dark .nav.is-scrolled{background:rgba(30,30,30,.92);border-bottom-color:rgba(255,255,255,.14)}
+.is-dark .nav{background:none}
+.is-dark .nav-inner{
+  background:rgba(26,27,30,.84);border-color:rgba(255,255,255,.10);
+  box-shadow:0 1px 2px rgba(0,0,0,.28),0 16px 34px -20px rgba(0,0,0,.62);
+}
+.is-dark .nav.is-scrolled .nav-inner{background:rgba(26,27,30,.94)}
+.is-dark .nav-links a.cta::before{background:rgba(255,255,255,.18)}
 
 /* The mockups blend with mix-blend-mode:darken against --bone. Let
    that follow the theme and every screenshot collapses to near-black,
@@ -951,8 +982,12 @@ body,
   /* the mark carries the brand on its own here */
   .brand .brand-full{display:none}
   .brand-mark{height:24px}
-  .nav-links{gap:15px}
+  .nav-links{gap:13px}
   .nav-links a{font-size:13px}
+  .nav-inner{padding:7px 7px 7px 14px;min-height:54px;border-radius:14px}
+  .nav{padding:10px var(--gutter)}
+  .nav-links a.cta{padding:9px 14px;margin-left:7px}
+  .nav-links a.cta::before{left:-9px;height:18px}
   .contact-row{align-items:flex-start}
   .contact-links a{flex-direction:column;gap:3px}
   .contact-links a .k{width:auto}
