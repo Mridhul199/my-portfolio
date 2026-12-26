@@ -1,0 +1,1331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<script>document.documentElement.classList.add('js')</script>
+<title>My AI Workflow · Case Study</title>
+<meta name="description" content="How a product designer runs a real design practice with AI in the loop: Figma geometry read by an agent, a clickable prototype built in code, motion written by hand, and a handoff where every element names its design-system component and every screen names the version it shipped in."/>
+<meta name="author" content="Mridhul Aswin"/>
+<link rel="canonical" href="https://mridhul199.github.io/my-portfolio/ai-workflow/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://mridhul199.github.io/my-portfolio/ai-workflow/"/>
+<meta property="og:title" content="My AI Workflow · Mridhul Aswin"/>
+<meta property="og:description" content="Figma screens drawn by hand, read by an agent, built into a clickable prototype in code — with a dev handoff that names its own components and a version picker that answers what changed since the last build."/>
+<meta property="og:image" content="https://mridhul199.github.io/my-portfolio/assets/og/ai-workflow.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="My AI Workflow · Mridhul Aswin"/>
+<meta name="twitter:description" content="A design practice with AI in the loop: Figma geometry to a versioned, inspectable prototype. Case study by Mridhul Aswin."/>
+<meta name="twitter:image" content="https://mridhul199.github.io/my-portfolio/assets/og/ai-workflow.png"/>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"/>
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32"/>
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png"/>
+<meta name="theme-color" content="#EAEBE5"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"My AI Workflow · Mridhul Aswin","description":"How a product designer runs a design practice with AI in the loop, from Figma geometry to a versioned, inspectable clickable prototype.","author":{"@type":"Person","name":"Mridhul Aswin"},"url":"https://mridhul199.github.io/my-portfolio/ai-workflow/"}</script>
+<link rel="preload" href="../assets/fonts/switzer-800.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="../assets/fonts/switzer-500.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="../styles/type.css?v=65"/>
+<style>
+:root{
+  --orange:#F26522; --orange-hover:#D9541A; --orange-tint:#FEF0E8; --orange-tint-2:#FFF7F1;
+  --text-1:#0D1526; --text-2:#4A5568; --text-3:#8A97AC;
+  --canvas:#F7F8FA; --surface:#FFFFFF; --surface-2:#FAFBFC;
+  --border:#E2E8F0; --border-strong:#CBD5E0;
+  --success:#0A8F5C; --warning:#D97706; --error:#C0392B;
+  --success-tint:#E6F4EE; --warning-tint:#FEF3E2; --error-tint:#FBE9E7;
+  --f:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --r-s:4px; --r-m:6px; --r-l:8px; --r-xl:12px; --r-2xl:16px; --r-pill:999px;
+  --sh-1:0 1px 2px rgba(13,21,38,.04),0 0 0 1px rgba(13,21,38,.04);
+  --sh-2:0 4px 12px rgba(13,21,38,.06),0 0 0 1px rgba(13,21,38,.05);
+  --sh-3:0 12px 32px rgba(13,21,38,.08),0 0 0 1px rgba(13,21,38,.06);
+  --container:1200px; --gutter:32px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;scroll-behavior:smooth}
+body{font-family:var(--f);font-size:16px;line-height:1.55;color:var(--text-1);background:var(--canvas);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--orange);text-decoration:none}
+img,svg{display:block;max-width:100%}
+code{font-family:var(--mono);font-size:.85em;background:var(--canvas);padding:2px 5px;border-radius:var(--r-s);border:1px solid var(--border)}
+
+.shell{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+.shell.narrow{max-width:920px}
+.chrome-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+
+.bg-deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bg-deco::before,.bg-deco::after{content:"";position:absolute;border-radius:50%;filter:blur(40px)}
+.bg-deco::before{width:600px;height:600px;top:-200px;left:-200px;background:radial-gradient(circle,rgba(242,101,34,.05),transparent 60%)}
+.bg-deco::after{width:800px;height:800px;bottom:-300px;right:-300px;background:radial-gradient(circle,rgba(242,101,34,.04),transparent 60%)}
+main{position:relative;z-index:1}
+
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);padding:6px 10px;background:var(--orange-tint);border-radius:var(--r-pill)}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--orange)}
+h1,h2,h3,h4,h5{margin:0;letter-spacing:-.02em;font-weight:600;color:var(--text-1)}
+h1{font-size:54px;line-height:1.05;letter-spacing:-.03em}
+h2{font-size:32px;line-height:1.15;letter-spacing:-.025em}
+h3{font-size:20px;line-height:1.3}
+h4{font-size:16px;line-height:1.35}
+.lead{font-size:18px;line-height:1.6;color:var(--text-2);max-width:65ch}
+p{margin:0;color:var(--text-2)}
+p.para{font-size:16px;line-height:1.7;color:var(--text-2);max-width:68ch;margin-top:18px}
+p.para + p.para{margin-top:16px}
+.muted{color:var(--text-3)}
+
+section{padding:72px 0;position:relative;border-top:1px solid var(--border)}
+.section-head{margin-bottom:36px;max-width:760px}
+.section-head h2{margin-top:12px}
+.section-head .lead{margin-top:16px}
+.sec-num{font-family:var(--mono);font-size:12px;color:var(--orange);font-weight:500;letter-spacing:.06em}
+
+/* Hero */
+.hero{padding:72px 0 8px}
+.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:48px;align-items:center}
+.hero-copy{min-width:0}
+.hero h1{max-width:17ch;margin-top:20px}
+.hero .lead{margin-top:22px;font-size:20px;max-width:52ch}
+.hero .lead strong{color:var(--text-1);font-weight:600}
+.hero-art{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
+.hero-art::before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-58%);width:115%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(242,101,34,.14),rgba(242,101,34,.04) 45%,transparent 68%);z-index:0;pointer-events:none}
+.hero-art img{position:relative;z-index:1;width:100%;max-width:560px;height:auto;display:block;border-radius:10px;filter:drop-shadow(0 36px 64px rgba(13,21,38,.26))}
+.hero-art-ph{display:none;position:relative;z-index:1;width:100%;max-width:440px;aspect-ratio:4/3;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px;font-family:var(--mono);font-size:12px;color:var(--text-3);background:var(--surface-2);border:1px dashed var(--border-strong);border-radius:var(--r-2xl)}
+.hero-art-cap{position:relative;z-index:1;margin-top:14px;max-width:360px;text-align:center;font-size:13px;line-height:1.5;color:var(--text-3)}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:32px}.hero-art{max-width:460px;margin:4px auto 0}.hero .lead{max-width:none}}
+
+/* Meta bar */
+.meta-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;margin-top:48px}
+@media(max-width:760px){.meta-bar{grid-template-columns:1fr}}
+.meta-cell{background:var(--surface);padding:18px 20px}
+.meta-cell .mk{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:6px}
+.meta-cell .mv{font-size:14px;font-weight:500;color:var(--text-1);line-height:1.4}
+.meta-cell .mv-sub{font-size:12px;color:var(--text-3)}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+@media(max-width:760px){.stats{grid-template-columns:1fr}}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:22px 24px;box-shadow:var(--sh-1)}
+.stat .n{font-size:40px;font-weight:800;letter-spacing:-.03em;font-family:var(--f);line-height:1;font-variant-numeric:tabular-nums}
+.stat .n .u{color:var(--orange)}
+.stat .l{font-size:13px;color:var(--text-2);margin-top:8px}
+
+/* Footer grid */
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;padding:44px 0;align-items:start}
+@media(max-width:860px){.foot-grid{grid-template-columns:1fr 1fr;gap:26px}}
+@media(max-width:520px){.foot-grid{grid-template-columns:1fr}}
+
+/* Gallery */
+.gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:28px}
+.gallery-grid .frame{aspect-ratio:16/11;overflow:hidden}
+.gallery-grid .frame img{width:100%;height:100%;object-fit:cover;object-position:top center}
+@media(max-width:760px){.gallery-grid{grid-template-columns:1fr}}
+
+.stack-cols{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;margin-top:28px}
+@media(max-width:760px){.stack-cols{grid-template-columns:1fr;gap:22px}}
+.stack-h{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);margin:0 0 12px}
+.clean.tight li{margin-bottom:6px}
+
+.more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+@media(max-width:900px){.more-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.more-grid{grid-template-columns:1fr}}
+.more-card{display:block;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:20px 22px;transition:transform .2s ease,box-shadow .2s ease}
+.more-card:hover{transform:translateY(-3px);box-shadow:var(--sh-1)}
+.more-card .t{font-size:16px;font-weight:700;color:var(--text-1);letter-spacing:-.01em}
+.more-card .d{font-size:13px;color:var(--text-2);margin-top:6px;line-height:1.45}
+
+/* Callout */
+.step-callout{background:linear-gradient(180deg,var(--orange-tint-2) 0%,var(--surface) 60%);border:1px solid var(--orange-tint);border-radius:var(--r-xl);padding:24px;display:grid;grid-template-columns:40px 1fr;gap:16px;align-items:start;margin-top:28px}
+.step-callout-ico{width:40px;height:40px;border-radius:10px;background:var(--orange-tint);color:var(--orange);display:grid;place-items:center;font-size:20px;font-weight:700}
+.step-callout h4{font-size:15px;margin:0 0 8px;color:var(--text-1)}
+.step-callout p{font-size:14px;line-height:1.6;color:var(--text-2);margin:0}
+
+/* Figure */
+figure{margin:32px 0 0}
+.frame{border:1px solid var(--border);border-radius:var(--r-2xl);background:var(--surface);overflow:hidden;box-shadow:var(--sh-2)}
+.frame img{display:block;width:100%;height:auto}
+.placeholder{aspect-ratio:16/6;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:var(--text-3);background:repeating-linear-gradient(45deg,var(--surface) 0 12px,var(--surface-2) 12px 24px);font-size:13px;text-align:center;padding:24px}
+.placeholder code{font-family:var(--mono);font-size:12px}
+figcaption{font-size:12px;color:var(--text-3);margin-top:12px;text-align:center}
+
+/* Cards */
+.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.cards-grid.three{grid-template-columns:repeat(3,1fr)}
+@media(max-width:760px){.cards-grid,.cards-grid.three{grid-template-columns:1fr}}
+.pcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:20px 22px;box-shadow:var(--sh-1)}
+.pcard .tag{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--error)}
+.pcard.ok .tag{color:var(--orange)}
+.pcard.goal .tag{color:var(--text-3)}
+.pcard h4{font-size:15px;margin:8px 0 6px}
+.pcard p{font-size:13px;line-height:1.6;color:var(--text-2)}
+
+/* Timeline */
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:28px;position:relative}
+@media(max-width:760px){.timeline{grid-template-columns:1fr;gap:10px}}
+.tl-step{position:relative;padding:0 14px}
+.tl-step .tl-dot{width:14px;height:14px;border-radius:50%;background:var(--surface);border:2px solid var(--orange);position:relative;z-index:2}
+.tl-step .tl-line{position:absolute;top:6px;left:50%;right:-50%;height:2px;background:var(--border);z-index:1}
+.tl-step:last-child .tl-line{display:none}
+@media(max-width:760px){.tl-step .tl-line{display:none}}
+.tl-step .tl-num{font-family:var(--mono);font-size:10px;color:var(--text-3);margin-top:14px}
+.tl-step h4{font-size:14px;margin:4px 0 6px}
+.tl-step p{font-size:12px;line-height:1.55;color:var(--text-2)}
+
+/* Compare table */
+.compare{width:100%;border-collapse:separate;border-spacing:0;margin-top:24px;font-size:14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--sh-1)}
+.compare th{text-align:left;padding:14px 18px;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-3);border-bottom:1px solid var(--border);font-weight:600;background:var(--surface-2)}
+.compare th.after{color:var(--orange)}
+.compare td{padding:16px 18px;vertical-align:top;border-bottom:1px solid var(--border);color:var(--text-2);line-height:1.5}
+.compare tr:last-child td{border-bottom:none}
+.compare td.after{background:var(--orange-tint-2);color:var(--text-1)}
+.compare td b{color:var(--text-1);font-weight:600}
+@media(max-width:760px){
+  .compare,.compare tbody,.compare tr,.compare td{display:block;width:100%}
+  .compare thead{display:none}
+  .compare td{border:none;border-bottom:1px solid var(--border)}
+  .compare td.before::before{content:"Before: ";font-weight:600;color:var(--error)}
+  .compare td.after::before{content:"After: ";font-weight:600;color:var(--orange)}
+}
+
+/* Before/After */
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px;align-items:start}
+@media(max-width:760px){.ba-grid{grid-template-columns:1fr}}
+.ba-col .ba-label{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;color:var(--text-3)}
+.ba-col.before .ba-label{color:var(--error)}
+.ba-col.after .ba-label{color:var(--orange)}
+.ba-col .ba-label .bdot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.ba-frame{border:1px solid var(--border);border-radius:var(--r-xl);background:var(--surface);overflow:hidden;box-shadow:var(--sh-1)}
+.ba-frame img{display:block;width:100%;height:auto}
+.ba-frame.phone{display:flex;justify-content:center;align-items:flex-start;background:linear-gradient(180deg,var(--canvas) 0%,var(--surface) 100%);padding:24px}
+.ba-frame.phone img{width:auto;max-width:300px;max-height:640px;border-radius:18px;box-shadow:var(--sh-2),0 0 0 1px rgba(13,21,38,.05)}
+.ba-frame .ph{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--text-3);background:repeating-linear-gradient(45deg,var(--surface) 0 12px,var(--surface-2) 12px 24px);font-size:12px;text-align:center;padding:20px}
+.ba-frame .ph code{font-family:var(--mono);font-size:11px}
+.ba-cap{font-size:12px;color:var(--text-3);margin-top:10px;line-height:1.5}
+
+/* Decisions */
+.decision{display:grid;grid-template-columns:auto 1fr;gap:18px;padding:24px 0;border-bottom:1px solid var(--border);align-items:start}
+.decision:last-child{border-bottom:none}
+.decision .d-num{font-family:'Manrope',var(--f);font-size:28px;font-weight:800;color:var(--orange-tint);letter-spacing:-.03em;line-height:1;width:48px}
+.decision h4{font-size:17px;margin-bottom:6px}
+.decision .d-rationale{font-size:14px;line-height:1.65;color:var(--text-2);margin-top:8px}
+.decision .d-rationale b{color:var(--text-1);font-weight:600}
+
+/* Pipeline */
+.pipeline{display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr 24px 1fr;gap:0;align-items:stretch;margin-top:28px}
+@media(max-width:860px){.pipeline{grid-template-columns:1fr;gap:10px}.pipe-arrow{display:none}}
+.pipe-node{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:18px 20px;box-shadow:var(--sh-1)}
+.pipe-node.accent{background:linear-gradient(180deg,var(--orange-tint-2),var(--surface));border-color:var(--orange-tint)}
+.pipe-node .pipe-label{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:8px}
+.pipe-node h4{font-size:14px;margin-bottom:6px}
+.pipe-node p{font-size:12px;line-height:1.6;color:var(--text-2)}
+.pipe-arrow{display:flex;align-items:center;justify-content:center;color:var(--orange);font-size:18px}
+
+/* Token ladder */
+.ladder-wrap{margin-top:24px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:22px;box-shadow:var(--sh-1)}
+.ladder{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.lc{border:1px solid rgba(0,0,0,.06);border-radius:var(--r-m);overflow:hidden;background:var(--surface)}
+.lc .sw{height:52px}
+.lc .mt{padding:7px 9px;border-top:1px solid var(--border)}
+.lc .mt .role{font-size:9px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-3);font-weight:600}
+.lc .mt .hx{font-family:var(--mono);font-size:10.5px;color:var(--text-1);margin-top:2px}
+.ladder-note{font-size:12px;color:var(--text-3);margin-top:14px}
+
+/* Lists */
+ul.clean{list-style:none;padding:0;margin:24px 0 0}
+ul.clean li{padding:16px 0 16px 30px;border-bottom:1px solid var(--border);position:relative;color:var(--text-2);font-size:15px;line-height:1.5}
+ul.clean li:last-child{border-bottom:none}
+ul.clean li::before{content:"\2192";position:absolute;left:0;color:var(--orange);font-weight:700}
+ul.clean li strong{color:var(--text-1);font-weight:600}
+
+/* Reflection */
+.reflect{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--orange);border-radius:0 var(--r-xl) var(--r-xl) 0;padding:28px 32px;margin-top:28px;box-shadow:var(--sh-1)}
+.reflect p{font-size:18px;line-height:1.55;color:var(--text-1);font-weight:500}
+
+footer{border-top:1px solid var(--border);padding:40px 0;color:var(--text-3);font-size:13px;background:var(--surface)}
+footer .shell{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* Code block */
+.codeblock{margin-top:24px;background:#0D1526;border-radius:var(--r-xl);padding:20px 22px;overflow-x:auto;box-shadow:var(--sh-2)}
+.codeblock pre{margin:0;font-family:var(--mono);font-size:12.5px;line-height:1.75;color:#E6EAF2;white-space:pre}
+.codeblock .c{color:#7E8CA8}
+.codeblock .k{color:#9EC5FE}
+.codeblock .s{color:#FFD79A}
+.code-cap{font-size:12px;color:var(--text-3);margin-top:10px}
+
+/* Lightbox */
+.lightbox{position:fixed;inset:0;background:rgba(13,21,38,.82);backdrop-filter:blur(8px);z-index:100;display:none;align-items:center;justify-content:center;padding:32px;cursor:zoom-out}
+.lightbox.is-open{display:flex}
+.lightbox img{max-width:94vw;max-height:92vh;border-radius:var(--r-l);box-shadow:0 30px 60px rgba(0,0,0,.4)}
+[data-shot]{position:relative;cursor:zoom-in}
+.zoom-hint{position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:#fff;background:rgba(13,21,38,.62);backdrop-filter:blur(4px);padding:5px 10px;border-radius:999px;pointer-events:none;opacity:0;transform:translateY(-2px);transition:opacity 160ms,transform 160ms;z-index:3}
+[data-shot]:hover .zoom-hint{opacity:1;transform:none}
+.zoom-hint svg{width:12px;height:12px}
+
+/* Unit divider */
+.unit-divider{margin:96px 0 8px;padding:40px 0 28px;border-top:1px solid var(--border)}
+.unit-divider:first-of-type{margin-top:64px}
+.unit-kicker{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+.unit-kicker .uk-num{display:grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:8px;background:var(--orange);color:#fff;font-weight:700;font-size:14px;letter-spacing:0}
+.unit-title{font-family:var(--manrope,'Manrope',sans-serif);font-size:clamp(30px,4vw,44px);font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:16px 0 10px}
+.unit-desc{font-size:17px;line-height:1.55;color:var(--text-2);max-width:60ch}
+.unit-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.unit-chips span{font-size:12px;font-weight:500;color:var(--text-2);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 12px}
+
+/* Spec table (motion numbers) */
+.spec{width:100%;border-collapse:separate;border-spacing:0;margin-top:24px;font-size:13.5px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--sh-1)}
+.spec th{text-align:left;padding:12px 18px;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-3);border-bottom:1px solid var(--border);font-weight:600;background:var(--surface-2)}
+.spec td{padding:13px 18px;border-bottom:1px solid var(--border);color:var(--text-2);line-height:1.5;vertical-align:top}
+.spec tr:last-child td{border-bottom:none}
+.spec td:first-child{color:var(--text-1);font-weight:600;white-space:nowrap}
+.spec td code{font-size:12px}
+@media(max-width:700px){.spec td:first-child{white-space:normal}}
+</style>
+<link rel="stylesheet" href="../styles/casestudy-bone.css?v=65"/>
+</head>
+<body data-auto-reveal>
+<style>
+.pf-bridge{position:sticky;top:0;z-index:50;background:rgba(11,11,12,.72);-webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--border)}
+.pf-bridge .pf-bridge-inner{display:flex;align-items:center;justify-content:space-between;height:48px}
+.pf-bridge-link{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--text-1);letter-spacing:-.01em}
+.pf-bridge-link svg{width:15px;height:15px;stroke:var(--orange)}
+.pf-bridge-link:hover{color:var(--orange)}
+.pf-bridge-ctx{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
+</style>
+<nav class="pf-bridge" data-nav aria-label="Portfolio">
+  <div class="shell pf-bridge-inner">
+    <a class="pf-bridge-link" href="../" aria-label="Back to Mridhul Aswin portfolio home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        <svg class="brand-mark" viewBox="0 0 1127 570" role="img" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M702.404 295.468C693.803 312.714 683.746 330.461 675.43 347.745L648.393 402.667C637.394 424.903 628.861 446.62 606.8 459.822C601.867 462.775 598.53 465.207 592.788 467.051C557.047 478.535 520.497 467.721 498.837 436.846C492.128 427.154 488.017 416.899 483.098 406.325C475.671 392.548 468.976 376.433 461.735 363.101C445.747 333.656 431.777 303.729 416.832 273.772L360.833 162.654C346.2 133.396 332.243 103.791 317.057 74.8195C309.298 60.0089 302.955 44.8875 295.058 30.1668C292.633 25.6491 288.404 16.5237 285.268 12.7381L285.033 12.2823C283.409 9.18063 282.041 8.73162 281.35 5.1257C282.11 2.12768 281.585 3.26742 283.906 0.746037C288.163 -0.255607 304.662 0.0415046 309.892 0.041505L360.951 0.0415095C426.933 0.0484232 492.985 0.11058 558.975 0.0207829C560.875 0.0207831 563.127 0.186569 564.799 1.13986C566.181 1.92736 566.07 2.41783 566.692 3.91685L566.775 6.47965L568.779 9.31878C569.435 11.7158 570.333 13.0905 571.308 15.301C579.806 34.4843 590.487 52.8317 599.69 71.5313C633.124 140.4 667.354 208.884 702.369 276.965L703.274 276.307C704.487 277.896 704.293 278.752 704.322 280.805L704.33 281.551L705.23 282.168C705.542 283.997 705.493 288.736 705.524 290.827L710.313 295.851L709.359 297.022L708.188 295.585C706.603 297.203 706.242 297.824 704.021 298.302L702.715 297.862C702.528 296.841 702.397 296.481 702.404 295.468Z"/>
+          <path fill="currentColor" d="M1126.95 561.482L1126.63 567.443C1125.86 568.689 1125.56 569.439 1123.76 569.305C1105.86 567.962 1087.82 568.412 1069.87 568.416L905.37 568.423C895.212 568.418 854.531 567.591 847.655 569.308C842.104 557.755 834.517 545.506 828.7 533.683C800.931 476.675 772.602 419.942 743.715 363.491C740.408 357.114 710.776 296.272 710.313 295.851L705.524 290.827C705.493 288.736 705.542 283.998 705.23 282.168C712.588 272.522 716.377 264.056 721.828 253.269C736.182 224.863 750.427 196.321 764.645 167.854C777.92 141.276 787.836 116.709 818.597 106.596C819.943 105.574 821.887 104.234 822.987 103.045C826.741 99.2322 840.765 96.6693 846.325 96.8489C856.271 97.1736 856.412 97.5467 864.643 100.448C868.667 101.001 872.223 103.266 874.341 106.707C890.248 109.981 902.235 122.028 912.187 134.373C916.261 139.425 923.882 155.666 927.105 161.885C935.777 178.618 943.341 195.409 951.965 212.303L1069.78 447.183L1111.07 530.134C1115.8 539.478 1121.5 553.627 1126.95 561.482Z"/>
+          <path fill="var(--accent,var(--orange,#E72604))" d="M8.6642 568.977L5.99921e-05 569.597C2.86737 559.391 5.78303 555.826 10.4398 546.554L30.0066 507.746L107.7 351.643C116.945 332.766 132.318 306.453 139.061 286.995C144.872 286.391 150.71 286.103 156.548 286.133L272.892 286.115C283.021 286.117 319.038 285.443 327.053 287.073C338.059 289.239 348.174 294.61 356.127 302.51C378.112 323.359 383.073 340.868 379.432 370.759C377.898 383.334 364.625 404.476 358.78 416.344L314.858 503.901C310.554 512.365 307.051 521.827 302.753 530.543C298.124 539.933 285.646 559.143 284.534 568.795C268.891 567.672 250.437 568.274 234.719 568.363L163.243 568.451L69.1057 568.436C49.2003 568.421 28.4521 567.948 8.6642 568.977Z"/>
+        </svg>
+      <span class="pf-brand-name">Mridhul Aswin</span>
+    </a>
+    <span class="pf-bridge-ctx">Selected work · My AI Workflow</span>
+    <nav class="cs-nav-links" aria-label="Primary">
+      <a class="hover-link" href="../about/">About</a>
+      <a class="hover-link" href="../work/">Work</a>
+      <a class="hover-link" href="../resume/">Résumé</a>
+      <a class="hover-link cta" href="#cs-contact">Contact</a>
+    </nav>
+  </div>
+</nav>
+
+<div class="bg-deco"></div>
+
+<main>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="shell hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="dot"></span> How I design with AI in the loop</span>
+        <h1 data-split-words>A design practice with AI in the loop, not a prompt with a screenshot attached.</h1>
+        <p class="lead">I still draw the screens. What changed is everything after that: an agent reads the
+        <strong>real geometry and tokens</strong> out of Figma, builds the clickable prototype in code,
+        and the prototype carries its own <strong>dev handoff</strong> and its own <strong>version history</strong>.
+        This is that workflow, taken apart.</p>
+        <div class="meta-bar" style="grid-template-columns:repeat(4,1fr)">
+          <div class="meta-cell"><div class="mk">Role</div><div class="mv">Product designer<br><span class="mv-sub">Individual contributor</span></div></div>
+          <div class="meta-cell"><div class="mk">Loop</div><div class="mv">Figma &rarr; agent &rarr; code<br><span class="mv-sub">Motion written by hand</span></div></div>
+          <div class="meta-cell"><div class="mk">Output</div><div class="mv">One clickable prototype<br><span class="mv-sub">130+ screen states</span></div></div>
+          <div class="meta-cell"><div class="mk">Shown on</div><div class="mv">A multi-tenant records portal<br><span class="mv-sub">De-branded for this write-up</span></div></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="assets/proto/dls-inspect-local.png" alt="A prototype screen with one card selected; a DevTools tooltip under it reads data-dls equals Plan card, local Figma frame, with its state and theme variants"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="hero-art-ph">assets/proto/dls-inspect-local.png</div>
+        <span class="hero-art-cap">The clearest thing this workflow produces: a prototype where any element, inspected in the browser, tells a developer which design-system component it is.</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- OVERVIEW -->
+  <section id="overview" data-unit>
+    <div class="shell narrow">
+      <div class="section-head">
+        <span class="sec-num">The workflow &middot; Overview</span>
+        <h2>Six moving parts, one loop.</h2>
+        <p class="lead">This is not "AI made my mockups". The design decisions, the screens and the
+        copy are mine. The agent is in the loop for the parts that used to cost days and produce
+        nothing a developer could use: building the clickable thing, keeping it honest against
+        Figma, and carrying the handoff.</p>
+      </div>
+      <div class="cards-grid three">
+        <div class="pcard ok"><span class="tag">01 &middot; Loop</span><h4>Figma, read not guessed</h4><p>Screens are drawn by hand. An agent reads the file's real geometry, variants and tokens instead of eyeballing a PNG.</p></div>
+        <div class="pcard ok"><span class="tag">02 &middot; Skills</span><h4>Procedures, not prompts</h4><p>The instructions that worked got packaged as reusable skills, so the next screen starts where the last one ended.</p></div>
+        <div class="pcard ok"><span class="tag">03 &middot; Iterations</span><h4>A cycle you can throw away</h4><p>Short loops, cheap to discard. The cost of being wrong dropped far enough to be wrong on purpose.</p></div>
+        <div class="pcard ok"><span class="tag">04 &middot; Motion</span><h4>Written, not dragged</h4><p>Motion lives in <code>requestAnimationFrame</code>, with real numbers, instead of in a prototyping tool nobody can ship.</p></div>
+        <div class="pcard ok"><span class="tag">05 &middot; Handoff</span><h4>The prototype is the spec</h4><p>Every element carries the name and variant of its design-system component, inspectable in DevTools.</p></div>
+        <div class="pcard ok"><span class="tag">06 &middot; Versioning</span><h4>What changed since your build</h4><p>A version picker filters the prototype to the screens that existed in each build, with New and Updated badges.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="shell narrow">
+      <div class="section-head">
+        <span class="sec-num">The workflow &middot; At a glance</span>
+        <h2>What the loop actually produces.</h2>
+        <p class="lead">One file a developer opens in a browser: the screens, the states, the phone
+        layouts, the white-label looks, the component names and the version history &mdash; all in the
+        same artefact. Each of these is taken apart further down.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="frame" data-shot="assets/proto/records-list.png">
+          <img src="assets/proto/records-list.png" alt="The records list screen of the admin portal, with summary tiles and a table of outstanding records" loading="lazy" decoding="async"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+          <div class="placeholder" style="display:none;">Missing <code>assets/proto/records-list.png</code></div>
+          <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Click to zoom</span>
+        </div>
+        <div class="frame" data-shot="assets/proto/jump-menu-badges.png">
+          <img src="assets/proto/jump-menu-badges.png" alt="The prototype's Jump to menu, listing screen states by group with New, Updated and WIP badges" loading="lazy" decoding="async"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+          <div class="placeholder" style="display:none;">Missing <code>assets/proto/jump-menu-badges.png</code></div>
+          <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Click to zoom</span>
+        </div>
+        <div class="frame" data-shot="assets/proto/dls-coverage.png">
+          <img src="assets/proto/dls-coverage.png" alt="The same screen with every element that carries a design-system name outlined in blue" loading="lazy" decoding="async"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+          <div class="placeholder" style="display:none;">Missing <code>assets/proto/dls-coverage.png</code></div>
+          <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Click to zoom</span>
+        </div>
+        <div class="frame" data-shot="assets/proto/needs-review.png">
+          <img src="assets/proto/needs-review.png" alt="A needs-review screen with a side panel comparing the portal's values against the accounting system's" loading="lazy" decoding="async"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+          <div class="placeholder" style="display:none;">Missing <code>assets/proto/needs-review.png</code></div>
+          <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Click to zoom</span>
+        </div>
+      </div>
+      <p class="ba-cap" style="margin-top:14px">Every screenshot on this page is a real capture from the prototype. The product it was built
+      for is commercial, so the words have been changed at capture time &mdash; the screens, states and behaviour are untouched.</p>
+    </div>
+  </section>
+
+  <!-- TOOLS & METHODS -->
+  <section id="stack">
+    <div class="shell narrow">
+      <div class="section-head">
+        <span class="sec-num">The workflow &middot; Tools &amp; methods</span>
+        <h2>What sits where.</h2>
+        <p class="lead">Nothing here is exotic. What matters is which tool owns which decision,
+        and that no step depends on a human retyping what another step already knows.</p>
+      </div>
+      <div class="stack-cols">
+        <div>
+          <h5 class="stack-h">Mine</h5>
+          <ul class="clean tight">
+            <li><strong>Figma</strong> &mdash; every screen, state and variant, drawn by hand.</li>
+            <li><strong>The flow</strong> &mdash; what happens when, what is a state and what is a screen.</li>
+            <li><strong>The copy</strong> &mdash; labels, errors, empty states, the whole voice.</li>
+            <li><strong>The motion brief</strong> &mdash; what should move, how far, how fast, and why.</li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="stack-h">The agent's</h5>
+          <ul class="clean tight">
+            <li><strong>Figma MCP</strong> &mdash; reads node geometry, variant properties and variable definitions straight from the file.</li>
+            <li><strong>Claude Code</strong> &mdash; builds and maintains one self-contained HTML prototype.</li>
+            <li><strong>Skills</strong> &mdash; packaged procedures that make the same job repeatable.</li>
+            <li><strong>The bookkeeping</strong> &mdash; component tagging, version diffs, WIP marks, the things humans forget.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="step-callout">
+        <div class="step-callout-ico">!</div>
+        <div>
+          <h4>The division that makes it work</h4>
+          <p>The agent never decides what the product should do. It decides nothing about
+          hierarchy, wording or flow. It is extremely good at carrying a decision I already made
+          across a hundred screens without drift &mdash; and that is the part of design work that
+          used to eat the week.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ UNIT 01: THE LOOP ============ -->
+  <section id="unit-loop" data-unit>
+    <div class="shell narrow">
+      <div class="unit-divider" style="margin-top:0;border-top:none">
+        <span class="unit-kicker"><span class="uk-num">01</span> Unit</span>
+        <h2 class="unit-title">The loop, end to end</h2>
+        <p class="unit-desc">Four moves: draw it in Figma, have an agent read the file rather than
+        look at it, have it build the clickable thing in code, and write the motion by hand. This unit
+        covers what each move owns, and the one rule that keeps the output trustworthy.</p>
+        <div class="unit-chips"><span>Figma as source</span><span>MCP, not screenshots</span><span>One HTML file</span><span>Tokens</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="loop-problem">
+    <div class="shell narrow">
+      <div class="section-head">
+        <span class="sec-num">The loop &middot; The problem</span>
+        <h2>The old prototype was a demo. It was never the handoff.</h2>
+        <p class="lead">Before this, a clickable prototype was a performance for a stakeholder
+        meeting and then dead weight. It carried no component names, no version history, no states
+        nobody clicked on the day. Developers built from the Figma file and a call, and the
+        prototype was thrown away the week after it was shown.</p>
+      </div>
+      <table class="compare">
+        <thead><tr><th>What a prototype used to be</th><th class="after">What this one is</th></tr></thead>
+        <tbody>
+          <tr><td class="before">A happy path. Six screens wired in a prototyping tool.</td><td class="after">Every state, including the error, the empty and the loading ones &mdash; <b>130+ screen states</b> in one menu.</td></tr>
+          <tr><td class="before">A picture of a component. The developer guesses which one.</td><td class="after">Each element names its design-system component and variant, <b>readable in DevTools</b>.</td></tr>
+          <tr><td class="before">One frozen moment. "Is this the latest?"</td><td class="after">A <b>version picker</b>. Pick the build you have; the menu shows only what was in it.</td></tr>
+          <tr><td class="before">Desktop only. Phone "coming later", undefined.</td><td class="after">A <b>Mobile web switch</b> that greys and marks <b>WIP</b> any state with no phone screen yet.</td></tr>
+          <tr><td class="before">One brand. White-label was a conversation.</td><td class="after">A merchant switch with <b>three brand looks</b> on the same screens.</td></tr>
+          <tr><td class="before">Handed over, then stale within a sprint.</td><td class="after">Rebuilt from the Figma file in minutes, so staying current is cheap.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="loop-pipeline">
+    <div class="shell narrow">
+      <div class="section-head">
+        <span class="sec-num">The loop &middot; The four moves</span>
+        <h2>Draw &rarr; read &rarr; build &rarr; move.</h2>
+        <p class="lead">Each move hands the next one something machine-readable. No step requires
+        a person to describe a screen in words to another person.</p>
+      </div>
+      <div class="pipeline">
+        <div class="pipe-node">
+          <div class="pipe-label">Move 01</div>
+          <h4>Draw</h4>
+          <p>Screens, states and variants in Figma, by hand. Named properly, because the names become the handoff.</p>
+        </div>
+        <div class="pipe-arrow">&rarr;</div>
+        <div class="pipe-node accent">
+          <div class="pipe-label">Move 02</div>
+          <h4>Read</h4>
+          <p>An agent pulls node metadata, variant properties and variable definitions out of the file over MCP &mdash; real numbers, not a reading of a PNG.</p>
+        </div>
+        <div class="pipe-arrow">&rarr;</div>
+        <div class="pipe-node accent">
+          <div class="pipe-label">Move 03</div>
+          <h4>Build</h4>
+          <p>Claude Code writes one self-contained HTML file: a 1920&times;1000 stage scaled to the window, driven by the same rules the real product uses.</p>
+        </div>
+        <div class="pipe-arrow">&rarr;</div>
+        <div class="pipe-node">
+          <div class="pipe-label">Move 04</div>
+          <h4>Move</h4>
+          <p>Motion is written as code against a frame clock, with easing, duration and stagger chosen on purpose and recorded.</p>
+        </div>
+      </div>
+      <div class="decision">
+        <div class="d-num">01</div>
+        <div><h4>Read the file, don't look at the picture.</h4><p class="d-rationale">A screenshot gives an agent an opinion about a colour. The file gives it <code>#1b2029</code>, the variant name, and the exact frame size. <b>Why it matters:</b> everything downstream &mdash; the token list, the component names, the spacing &mdash; is only as honest as its source, and a pixel guess poisons all of it.</p></div>
+      </div>
+      <div class="decision">
+        <div class="d-num">02</div>
+        <div><h4>One file, no build step.</h4><p class="d-rationale">The prototype is a single HTML document. No install, no node, no toolchain. <b>Why it matters:</b> a developer, a PM or a client opens a link. The thing that kills prototypes is friction between "I made it" and "you saw it".</p></div>
+      </div>
+      <div class="decision">
+        <div class="d-num">03</div>
+        <div><h4>A fixed stage, scaled to fit.</h4><p class="d-rationale">The prototype draws a 1920&times;1000 Figma frame and scales it as one picture to whatever window it lands in, rather than reflowing. <b>Why it matters:</b> at any width it is the same picture the design file shows. Nobody has to argue about whether the prototype's layout is a design decision or a breakpoint.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="loop-tokens">
+    <div class="shell narrow">
+      <div class="section-head">
+        <span class="sec-num">The loop &middot; Tokens from the file</span>
+        <h2>Six values, read once, used everywhere.</h2>
+        <p class="lead">The palette below was not picked for the prototype. It was read out of the
+        Figma file's variables and written into the document's <code>:root</code> as the only source
+        of colour. When the design file changes a token, one line changes here.</p>
+      </div>
+      <div class="ladder-wrap">
+        <div class="ladder">
+          <div class="lc"><div class="sw" style="background:#1b2029"></div><div class="mt"><div class="role">Ink</div><div class="hx">#1b2029</div></div></div>
+          <div class="lc"><div class="sw" style="background:#3b475b"></div><div class="mt"><div class="role">Body</div><div class="hx">#3b475b</div></div></div>
+          <div class="lc"><div class="sw" style="background:#848b98"></div><div class="mt"><div class="role">Quiet</div><div class="hx">#848b98</div></div></div>
+          <div class="lc"><div class="sw" style="background:#ebedef"></div><div class="mt"><div class="role">Line</div><div class="hx">#ebedef</div></div></div>
+          <div class="lc"><div class="sw" style="background:#2563eb"></div><div class="mt"><div class="role">System blue</div><div class="hx">#2563eb</div></div></div>
+          <div class="lc"><div class="sw" style="background:#f15701"></div><div class="mt"><div class="role">Action</div><div class="hx">#f15701</div></div></div>
+        </div>
+        <p class="ladder-note">Type is Inter for the interface and Geist for the wordmark &mdash; also read from the file, not chosen at build time.
+        The action colour is the design system's <em>bg/fill/action</em> token; the prototype shows one brand's value for it, and the white-label switch swaps it.</p>
+      </div>
+      <div class="step-callout">
+        <div class="step-callout-ico">&#8721;</div>
+        <div>
+          <h4>Why a token list is the real deliverable</h4>
+          <p>A prototype that invents its own greys is a liability: it looks finished and teaches the
+          developer the wrong values. Reading the tokens out of the file costs one call and removes a
+          whole class of handoff argument.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ UNIT 02: SKILLS ============ -->
+  <section id="unit-skills" data-unit>
+    <div class="shell narrow">
+      <div class="unit-divider">
+        <span class="unit-kicker"><span class="uk-num">02</span> Unit</span>
+        <h2 class="unit-title">Skills</h2>
+        <p class="unit-desc">A prompt is a conversation you have again next week. A skill is the
+        same instruction written down once, versioned, and loaded on demand. This is the single
+        change that turned "I got a good result that time" into a procedure.</p>
+        <div class="unit-chips"><span>Prompt &rarr; procedure</span><span>What goes in one</span><span>When not to</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills-problem">
+    <div class="shell narrow">
+      <div class="section-head">
+        <span class="sec-num">Skills &middot; The problem</span>
+        <h2>The good prompt is never the one you can find again.</h2>
+        <p class="lead">The first weeks were a graveyard of one-off instructions. Every new screen
+        meant re-explaining the token rules, the frame size, the naming convention, the fact that
+        the stage is scaled and not reflowed. The output drifted because the brief drifted.</p>
+      </div>
+      <div class="cards-grid">
+        <div class="pcard"><span class="tag">Symptom</span><h4>Re-briefing every time</h4><p>The same five paragraphs of context, retyped, slightly differently, before every screen.</p></div>
+        <div class="pcard"><span class="tag">Symptom</span><h4>Silent drift</h4><p>Screen 40 used a different grey from screen 4, because nothing held the rule between them.</p></div>
+        <div class="pcard"><span class="tag">Symptom</span><h4>No way to improve</h4><p>When something came out wrong there was nothing to fix. The instruction lived in a chat that was already gone.</p></div>
+        <div class="pcard"><span class="tag">Symptom</span><h4>Unshareable</h4><p>"Just prompt it like this" is not a thing you can hand to a colleague.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills-anatomy">
+    <div class="shell narrow">
+      <div class="section-head">
+        <span class="sec-num">Skills &middot; What one contains</span>
+        <h2>A skill is a checklist with teeth.</h2>
+        <p class="lead">The useful ones are not clever. They are the boring parts written down so
+        completely that there is nothing left to re-decide: the order of operations, the questions to
+        ask before starting, the constraints, and the shape of the output.</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-step"><span class="tl-dot"></span><span class="tl-line"></span><div class="tl-num">01</div><h4>Intake</h4><p>The questions that have to be answered before a single line is written. Front-loaded, because the discovery loops are what cost the budget.</p></div>
+        <div class="tl-step"><span class="tl-dot"></span><span class="tl-line"></span><div class="tl-num">02</div><h4>Source rules</h4><p>Where truth comes from: the Figma node, the variable set, the component map. Never a screenshot, never memory.</p></div>
+        <div class="tl-step"><span class="tl-dot"></span><span class="tl-line"></span><div class="tl-num">03</div><h4>Constraints</h4><p>Frame size, token names, the scaled-stage rule, what must never be invented.</p></div>
+        <div class="tl-step"><span class="tl-dot"></span><span class="tl-line"></span><div class="tl-num">04</div><h4>Output shape</h4><p>One file. These sections. This naming. The handoff attributes. The version map.</p></div>
+        <div class="tl-step"><span class="tl-dot"></span><div class="tl-num">05</div><h4>Checks</h4><p>What to verify before saying it is done &mdash; and what a failure looks like, so it is caught here rather than in review.</p></div>
+      </div>
+      <div class="decision">
+        <div class="d-num">01</div>
+        <div><h4>Front-load the intake.</h4><p class="d-rationale">Eight questions asked before the build, rather than eight corrections after it. <b>Why it matters:</b> the expensive part of working with an agent is not generation, it is the back-and-forth where both sides discover a constraint that was always there. Asking first collapses that.</p></div>
+      </div>
+      <div class="decision">
+        <div class="d-num">02</div>
+        <div><h4>Write the failure modes in.</h4><p class="d-rationale">Each skill names the things that went wrong last time: inventing a grey, reflowing the stage, dropping a state, forgetting the component tag. <b>Why it matters:</b> a skill improves every time something breaks. A prompt does not.</p></div>
+      </div>
+      <div class="decision">
+        <div class="d-num">03</div>
+        <div><h4>Keep them narrow.</h4><p class="d-rationale">One skill for building a screen from a Figma node. A different one for motion. A different one for the handoff pass. <b>Why it matters:</b> a skill that tries to cover everything gets loaded for everything, and its rules start fighting each other.</p></div>
+      </div>
+      <div class="reflect">
+        <p>The honest summary: the skills are not clever, and that is the point. They are the
+        tacit parts of my own practice, forced into writing because something else had to follow them.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ UNIT 03: ITERATIONS ============ -->
+  <section id="unit-iterations" data-unit>
+    <div class="shell narrow">
+      <div class="unit-divider">
+        <span class="unit-kicker"><span class="uk-num">03</span> Unit</span>
+        <h2 class="unit-title">Iterations</h2>
+        <p class="unit-desc">What a cycle actually looked like, how long it ran, and what got
+        thrown away. The interesting change is not that iterations got faster. It is that
+        discarding one stopped hurting.</p>
+        <div class="unit-chips"><span>One cycle</span><span>Five builds</span><span>What was binned</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="iter-cycle">
+    <div class="shell narrow">
+      <div class="section-head">
+        <span class="sec-num">Iterations &middot; One cycle</span>
+        <h2>Draw a state, build it, look at it, throw it out.</h2>
+        <p class="lead">A cycle is small on purpose: one screen or one group of states. Big batches
+        hide mistakes until they are expensive, and reviewing forty screens at once means reviewing
+        none of them properly.</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-step"><span class="tl-dot"></span><span class="tl-line"></span><div class="tl-num">01</div><h4>Draw the state</h4><p>In Figma, with its variant properties set. Including the ugly ones: empty, error, loading, expired.</p></div>
+        <div class="tl-step"><span class="tl-dot"></span><span class="tl-line"></span><div class="tl-num">02</div><h4>Point the agent at it</h4><p>A node id, not a description. The skill supplies everything else.</p></div>
+        <div class="tl-step"><span class="tl-dot"></span><span class="tl-line"></span><div class="tl-num">03</div><h4>Open it</h4><p>In the browser, at the real size, clicking it like a user, not reading a diff.</p></div>
+        <div class="tl-step"><span class="tl-dot"></span><span class="tl-line"></span><div class="tl-num">04</div><h4>Judge it</h4><p>Not "is this what I asked for" but "is this right". Those are different questions and only the second one matters.</p></div>
+        <div class="tl-step"><span class="tl-dot"></span><div class="tl-num">05</div><h4>Keep or bin</h4><p>Binning is a sentence, not a day. That is the whole economic change.</p></div>
+      </div>
+      <div class="ba-grid">
+        <div class="ba-col">
+          <div class="ba-label"><span class="bdot"></span> A cycle's output &middot; create record, filled</div>
+          <div class="ba-frame" data-shot="assets/proto/create-record.png">
+            <img src="assets/proto/create-record.png" alt="The create-record screen with a customer picked, one item line, adjustments, a summary panel and save actions" loading="lazy" decoding="async"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="ph" style="display:none;">assets/proto/create-record.png</div>
+            <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Click to zoom</span>
+          </div>
+          <p class="ba-cap">Built from one Figma node. The summary panel recalculates, the item row is removable, the draft and send paths both exist &mdash; because the states were drawn, not described.</p>
+        </div>
+        <div class="ba-col">
+          <div class="ba-label"><span class="bdot"></span> The same cycle &middot; a plan state</div>
+          <div class="ba-frame" data-shot="assets/proto/settings-pricing.png">
+            <img src="assets/proto/settings-pricing.png" alt="The pricing and billing settings page showing the active plan, the current cycle usage, a saving nudge and the payment method" loading="lazy" decoding="async"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="ph" style="display:none;">assets/proto/settings-pricing.png</div>
+            <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Click to zoom</span>
+          </div>
+          <p class="ba-cap">One of eight pricing states. The nudge only appears when this month's collections would actually be cheaper on the other plan &mdash; a rule, not a static mockup.</p>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="n">5</div><div class="l">Frozen builds kept, v1.0 through v3.0, each one a snapshot the version picker still reads.</div></div>
+        <div class="stat"><div class="n">9<span class="u">d</span></div><div class="l">From the first build to the one that carried the customer portal &mdash; 15 Dec to 23 Dec.</div></div>
+        <div class="stat"><div class="n">130<span class="u">+</span></div><div class="l">Screen states in the final build, across 21 groups in a single menu.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="iter-thrown">
+    <div class="shell narrow">
+      <div class="section-head">
+        <span class="sec-num">Iterations &middot; What got thrown away</span>
+        <h2>The discards are the honest part of the record.</h2>
+        <p class="lead">A case study that only shows what survived is a sales page. These are things
+        that were built, looked at, and deleted &mdash; each one cheap enough that deleting it was
+        the obvious move rather than a sunk-cost argument.</p>
+      </div>
+      <ul class="clean">
+        <li><strong>A responsive prototype.</strong> The first build reflowed at small widths. It looked professional and it was wrong: it invented layout decisions that no design file had made. Replaced by a fixed stage that scales as one picture.</li>
+        <li><strong>A native dropdown for the screen menu.</strong> Correct, accessible, and unable to show a badge. Rebuilt as a custom listbox over a hidden <code>&lt;select&gt;</code>, so the New and Updated chips could exist without losing keyboard behaviour.</li>
+        <li><strong>Separate files per journey.</strong> Sign-up, onboarding and the portal started as three documents. Merged into one, because "which file is the latest" is the exact problem this workflow exists to remove.</li>
+        <li><strong>A written changelog.</strong> Maintained by hand for two builds, then abandoned &mdash; nobody reads a changelog while looking at a screen. Replaced by badges computed from the frozen builds themselves.</li>
+        <li><strong>Animated page transitions between screens.</strong> Built, looked good, cut: a prototype that animates between states makes it harder, not easier, to compare two states side by side.</li>
+      </ul>
+      <div class="step-callout">
+        <div class="step-callout-ico">&#8635;</div>
+        <div>
+          <h4>The real shift</h4>
+          <p>It is not speed. It is that the cost of being wrong fell far enough that I started
+          being wrong deliberately &mdash; building the version I suspected was bad, to see it, rather
+          than arguing about it in the abstract.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ UNIT 04: MOTION ============ -->
+  <section id="unit-motion" data-unit>
+    <div class="shell narrow">
+      <div class="unit-divider">
+        <span class="unit-kicker"><span class="uk-num">04</span> Unit</span>
+        <h2 class="unit-title">Motion, built through Claude</h2>
+        <p class="unit-desc">The marketing page for the same product was built in this loop too,
+        and its motion is where writing it in code paid off hardest: hand-written
+        <code>requestAnimationFrame</code>, no library, every number chosen and recorded.</p>
+        <div class="unit-chips"><span>Orbital tiles</span><span>Comets on rails</span><span>Section-scoped tokens</span><span>No library</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="motion-orbit">
+    <div class="shell narrow">
+      <div class="section-head">
+        <span class="sec-num">Motion &middot; Orbital tiles</span>
+        <h2>Three tiles that glide to a new bearing on every step.</h2>
+        <p class="lead">The integration diagram is one drawing in a fixed 470&times;470 space, scaled
+        as a whole. Three source tiles sit on three concentric rails around a shared centre. On each
+        step of the story, every tile picks a new angle on its own rail and glides there, while its
+        icon is swapped mid-flight.</p>
+      </div>
+      <div class="ba-grid">
+        <div class="ba-col">
+          <div class="ba-label"><span class="bdot"></span> Step n</div>
+          <div class="ba-frame" data-shot="assets/landing/orbit-frame-1.png">
+            <img src="assets/landing/orbit-frame-1.png" alt="Three small tiles holding a document, envelope and clock icon, placed along three faint concentric arcs that feed into a card stack"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="ph" style="display:none;">assets/landing/orbit-frame-1.png</div>
+            <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Click to zoom</span>
+          </div>
+          <p class="ba-cap">Each tile sits at its own bearing on its own rail. The rails are drawn at 1px and kept faint on purpose: they are the route, not the event.</p>
+        </div>
+        <div class="ba-col after">
+          <div class="ba-label"><span class="bdot"></span> Step n+1, mid-flight</div>
+          <div class="ba-frame" data-shot="assets/landing/orbit-frame-2.png">
+            <img src="assets/landing/orbit-frame-2.png" alt="The same three tiles at different angles with different icons, and a bright comet of light travelling along one of the arcs"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="ph" style="display:none;">assets/landing/orbit-frame-2.png</div>
+            <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Click to zoom</span>
+          </div>
+          <p class="ba-cap">New bearings, new contents, and a comet caught travelling the middle rail. The card the diagram feeds has changed with it.</p>
+        </div>
+      </div>
+      <table class="spec">
+        <thead><tr><th>Parameter</th><th>Value</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Glide duration</td><td><code>900&nbsp;ms</code></td><td>Long enough to read as travel along a path, short enough not to hold the story up.</td></tr>
+          <tr><td>Easing</td><td>cubic in-out, hand-written</td><td>Accelerate out of the old bearing, settle into the new one. No library, four lines of maths.</td></tr>
+          <tr><td>Content swap</td><td><code>240 + i&times;60&nbsp;ms</code></td><td>Staggered so the three tiles don't blink together; the swap happens mid-flight, while the eye is tracking movement rather than reading the icon.</td></tr>
+          <tr><td>New angle</td><td>random, within the rail's range</td><td>Each rail has its own arc window, so a tile never lands over the panel below or the stack beside it.</td></tr>
+          <tr><td>Minimum change</td><td><code>&ge; 9&deg;</code> from the last angle</td><td>The rule that saves the whole effect: without it, random lands near the old spot often enough that a step reads as "nothing moved".</td></tr>
+          <tr><td>Rails</td><td>r = <code>105 / 183 / 261</code></td><td>78px apart &mdash; the same pitch as the card stack's rows, so each rail ends on the middle of the row it feeds.</td></tr>
+        </tbody>
+      </table>
+      <div class="decision">
+        <div class="d-num">01</div>
+        <div><h4>Randomness with a floor.</h4><p class="d-rationale">A new angle is drawn at random and then rejected and re-drawn while it is within 9&deg; of the current one, up to twenty tries. <b>Why it matters:</b> pure randomness produces non-events. One guard turns "sometimes it moves" into "it always moves, never predictably".</p></div>
+      </div>
+      <div class="decision">
+        <div class="d-num">02</div>
+        <div><h4>Swap the content while it travels.</h4><p class="d-rationale">The icon fades out, is replaced, and fades back during the glide rather than before or after it. <b>Why it matters:</b> the movement hides the cut. Swapping at rest makes the viewer watch an icon change; swapping in flight makes them believe a different thing arrived.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="motion-comets">
+    <div class="shell narrow">
+      <div class="section-head">
+        <span class="sec-num">Motion &middot; Comets</span>
+        <h2>Light that travels the rail, instead of a dash being dragged.</h2>
+        <p class="lead">Three comets share the three rails. Each is a short sub-path sampled along
+        the real SVG geometry and stroked with its own three-stop gradient &mdash; clear at both ends,
+        solid in the middle &mdash; so it reads as light moving rather than a shape sliding.</p>
+      </div>
+      <div class="codeblock"><pre><span class="c">/* a comet is re-drawn each frame as 10 sampled points of the rail */</span>
+<span class="k">var</span> head = e * (L + c.len), tail = head - c.len;
+<span class="k">for</span> (<span class="k">var</span> i = 0; i &lt;= 10; i++) {
+  <span class="k">var</span> q = rail.getPointAtLength(a + (b - a) * i / 10);
+  pts.push(q.x.toFixed(1) + <span class="s">' '</span> + q.y.toFixed(1));
+}
+c.el.setAttribute(<span class="s">'d'</span>, <span class="s">'M'</span> + pts.join(<span class="s">'L'</span>));
+<span class="c">/* the gradient's endpoints follow the head and the tail, so the fade
+   travels with the light instead of sitting still on the rail */</span>
+c.el.style.opacity = Math.sin(Math.PI * u).toFixed(3);</pre></div>
+      <p class="code-cap">The opacity curve is a half sine: every comet fades up out of nothing and back into nothing, so none of them has a visible birth or death.</p>
+      <table class="spec">
+        <thead><tr><th>Parameter</th><th>Value</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Pace</td><td><code>1700&ndash;3400&nbsp;ms</code>, random per run</td><td>Two comets never travel at the same speed, so the three rails never sync into a pattern.</td></tr>
+          <tr><td>Length</td><td><code>16&ndash;28%</code> of the rail</td><td>Proportional, not fixed, so a comet on the long outer rail looks like the same object as one on the short inner rail.</td></tr>
+          <tr><td>Gap</td><td><code>450&ndash;1850&nbsp;ms</code> between launches</td><td>Irregular on purpose. A fixed interval is read instantly as a loop.</td></tr>
+          <tr><td>Rail choice</td><td>random, never the previous one</td><td>The same guard as the tiles: constrained randomness beats both order and chaos.</td></tr>
+          <tr><td>Gradient</td><td>3 stops &mdash; <code>0, .95, 0</code></td><td>Clear at head and tail. Without it the comet reads as a dash being dragged along a line.</td></tr>
+          <tr><td>Library</td><td>none</td><td>Everything above is about 60 lines against <code>requestAnimationFrame</code>. A motion library would have hidden every number in this table.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="motion-sections">
+    <div class="shell narrow">
+      <div class="section-head">
+        <span class="sec-num">Motion &middot; Scoping</span>
+        <h2>Sections name themselves, and own their variables.</h2>
+        <p class="lead">Every section of the page carries a <code>data-section</code> name, and its
+        custom properties are scoped to that name. It is a small convention that does two jobs:
+        it makes a 6,000-line page navigable, and it makes "change the pricing section's accent"
+        a one-line instruction an agent can act on without touching anything else.</p>
+      </div>
+      <div class="codeblock"><pre>&lt;section <span class="k">data-section</span>=<span class="s">"01-hero"</span>&gt;      <span class="c">&#8212; the opening</span>
+&lt;section <span class="k">data-section</span>=<span class="s">"02-cost-of-chasing"</span>&gt;
+&lt;section <span class="k">data-section</span>=<span class="s">"03-how-you-get-paid"</span>&gt;
+&lt;section <span class="k">data-section</span>=<span class="s">"07-gateways"</span>&gt;
+&lt;section <span class="k">data-section</span>=<span class="s">"09-pricing"</span>&gt;     <span class="c">&#8212; the orbital diagram lives here</span>
+&lt;section <span class="k">data-section</span>=<span class="s">"10-faq"</span>&gt;
+&lt;section <span class="k">data-section</span>=<span class="s">"11-closing-cta"</span>&gt;</pre></div>
+      <p class="code-cap">Numbered, so the order is in the name. Named, so the number is never the only thing you have.</p>
+      <div class="decision">
+        <div class="d-num">01</div>
+        <div><h4>Name things for the next reader, who is a machine.</h4><p class="d-rationale">Half of working well with an agent is giving it unambiguous handles. <code>data-section="09-pricing"</code> is a handle. "The bit with the orange cards" is not. <b>Why it matters:</b> the same naming discipline that makes a Figma file handoff-ready makes a codebase agent-ready. It is one habit, not two.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ UNIT 05: DEV HANDOFF ============ -->
+  <section id="unit-handoff" data-unit>
+    <div class="shell narrow">
+      <div class="unit-divider">
+        <span class="unit-kicker"><span class="uk-num">05</span> Unit</span>
+        <h2 class="unit-title">Dev handoff</h2>
+        <p class="unit-desc">The strongest thing this workflow produces. Every element in the
+        prototype carries the name and the variant properties of the design-system component it is,
+        read out of the Figma file &mdash; so the prototype answers the developer's question in the
+        place the developer is already looking.</p>
+        <div class="unit-chips"><span>data-dls</span><span>Read from Figma</span><span>local vs custom</span><span>Design-system debt</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="handoff-problem">
+    <div class="shell narrow">
+      <div class="section-head">
+        <span class="sec-num">Handoff &middot; The problem</span>
+        <h2>"Which component is that?" is a question, not a spec.</h2>
+        <p class="lead">A developer looking at a screen sees a button. The design system has four
+        button hierarchies, three sizes and four layouts. The answer exists &mdash; it is sitting in
+        the Figma file as a variant property &mdash; but it has to survive the journey from the file,
+        through a screenshot, to a person's memory, to a Slack thread.</p>
+      </div>
+      <div class="cards-grid">
+        <div class="pcard"><span class="tag">Cost</span><h4>Guessed variants</h4><p>The developer picks the nearest-looking component. It is right most of the time, which is worse than being wrong, because nobody checks.</p></div>
+        <div class="pcard"><span class="tag">Cost</span><h4>Rebuilt components</h4><p>A component already in the system gets rebuilt because nobody knew it existed. The system quietly forks.</p></div>
+        <div class="pcard"><span class="tag">Cost</span><h4>Invisible debt</h4><p>The screens where there genuinely is no system component look identical to the screens where there is one.</p></div>
+        <div class="pcard"><span class="tag">Cost</span><h4>Review as archaeology</h4><p>Design review becomes a hunt for which component was used, instead of whether the screen is right.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="handoff-dls">
+    <div class="shell narrow">
+      <div class="section-head">
+        <span class="sec-num">Handoff &middot; The mechanism</span>
+        <h2>Open DevTools. The element tells you what it is.</h2>
+        <p class="lead">Every element carries <code>data-dls</code>: the design-system component name,
+        then its variant properties, in the same words the Figma file uses. Inspect anything in the
+        prototype and the answer is on the element, not in a document beside it.</p>
+      </div>
+      <figure>
+        <div class="frame" data-shot="assets/proto/dls-inspect-local.png">
+          <img src="assets/proto/dls-inspect-local.png" alt="A plan card highlighted in blue with a dark tooltip beneath reading data-dls equals Plan card, local Frame 1597881167, State equals Basic 1 or Pro 1 or Pro cancel scheduled, Theme equals Light" loading="lazy" decoding="async"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+          <div class="placeholder" style="display:none;">Missing <code>assets/proto/dls-inspect-local.png</code></div>
+          <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Click to zoom</span>
+        </div>
+        <figcaption>The plan card, inspected. The tag names the frame it comes from and every state it has &mdash; and the word <em>local</em>, which is the interesting part.</figcaption>
+      </figure>
+      <div class="codeblock"><pre><span class="c">/* the map: a CSS selector, and the component it stands for.
+   Names and variants are read from the Figma file, not written by hand. */</span>
+<span class="k">const</span> DLS_MAP = [
+  [<span class="s">'.btn.bl'</span>,  <span class="s">'Main Button &middot; Size=Large, Layout=Label Only, Hierarchy=Primary, State=Default, Destructive=False'</span>],
+  [<span class="s">'.chip'</span>,    <span class="s">'Status Chips &middot; Type=Success'</span>],
+  [<span class="s">'.ban'</span>,     <span class="s">'Web/Banner &middot; High emphasis=False, Type=Caution, Icon=True, Close=False, Actions=True'</span>],
+  [<span class="s">'#hist th'</span>, <span class="s">'Cells &middot; Cell type=Table header, State=Default'</span>],
+  [<span class="s">'#plan'</span>,    <span class="s">'Plan card (local: Frame 1597881167) &middot; State=Basic 1 | Pro 1 | &hellip;'</span>],
+  [<span class="s">'.up'</span>,      <span class="s">'Upsell panel (custom, no DLS component)'</span>],
+  <span class="c">/* &hellip; ~55 entries */</span>
+];
+<span class="k">function</span> tagDLS(){ <span class="k">for</span> (<span class="k">const</span> [sel, name] <span class="k">of</span> DLS_MAP)
+  <span class="k">for</span> (<span class="k">const</span> n <span class="k">of</span> document.querySelectorAll(sel)) n.dataset.dls = name; }
+<span class="c">/* re-runs on every DOM change, so states rendered later are tagged too */</span>
+<span class="k">new</span> MutationObserver(tagDLS).observe(document.body, {childList:<span class="k">true</span>, subtree:<span class="k">true</span>});</pre></div>
+      <p class="code-cap">A mutation observer re-tags after every render, so a modal that only exists after a click is tagged the moment it appears.</p>
+      <div class="decision">
+        <div class="d-num">01</div>
+        <div><h4>Put the answer on the element.</h4><p class="d-rationale">Not in a sidebar, not in a spec document, not in a comment thread. On the DOM node, where a developer inspecting the thing will find it without being told it exists. <b>Why it matters:</b> documentation that lives somewhere else is documentation that gets read once.</p></div>
+      </div>
+      <div class="decision">
+        <div class="d-num">02</div>
+        <div><h4>Use the file's words, exactly.</h4><p class="d-rationale"><code>Hierarchy=Primary</code>, not "the orange one". The strings are the variant property names as the Figma library defines them. <b>Why it matters:</b> the developer can paste the string into the library search and land on the component. A paraphrase breaks that.</p></div>
+      </div>
+      <div class="decision">
+        <div class="d-num">03</div>
+        <div><h4>Map selectors, not instances.</h4><p class="d-rationale">The map pairs a CSS selector with a component name, so one entry covers every instance on every screen, present and future. <b>Why it matters:</b> tagging instances would rot in a week. Tagging classes means the handoff survives the next thirty screens for free.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="handoff-debt">
+    <div class="shell narrow">
+      <div class="section-head">
+        <span class="sec-num">Handoff &middot; The second job</span>
+        <h2>The same tag surfaces design-system debt.</h2>
+        <p class="lead">Two words in the map do more work than anything else in this prototype.
+        <strong>local</strong> marks a component that exists only in this product's Figma file &mdash;
+        real, but not in the shared library. <strong>custom</strong> marks something with no
+        design-system component at all. Reading the map is reading a to-do list for the system.</p>
+      </div>
+      <div class="ba-grid">
+        <div class="ba-col">
+          <div class="ba-label" style="color:var(--warning)"><span class="bdot"></span> local &mdash; exists, but only here</div>
+          <div class="ba-frame" data-shot="assets/proto/dls-inspect-local.png">
+            <img src="assets/proto/dls-inspect-local.png" alt="The plan card inspected, its tag naming a local Figma frame rather than a shared library component" loading="lazy" decoding="async"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="ph" style="display:none;">assets/proto/dls-inspect-local.png</div>
+            <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Click to zoom</span>
+          </div>
+          <p class="ba-cap">A real, named frame &mdash; with variants &mdash; that lives in one product file. A candidate for promotion into the shared library.</p>
+        </div>
+        <div class="ba-col">
+          <div class="ba-label" style="color:var(--error)"><span class="bdot"></span> custom &mdash; nothing exists yet</div>
+          <div class="ba-frame" data-shot="assets/proto/dls-inspect-custom.png">
+            <img src="assets/proto/dls-inspect-custom.png" alt="An upsell panel inspected, its tag reading custom, no DLS component" loading="lazy" decoding="async"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="ph" style="display:none;">assets/proto/dls-inspect-custom.png</div>
+            <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Click to zoom</span>
+          </div>
+          <p class="ba-cap">An upsell panel with no component behind it. The developer now knows it is bespoke before they build it, not after.</p>
+        </div>
+      </div>
+      <figure>
+        <div class="frame" data-shot="assets/proto/dls-coverage.png">
+          <img src="assets/proto/dls-coverage.png" alt="The settings and billing screen with every element that carries a design-system tag outlined in dashed blue" loading="lazy" decoding="async"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+          <div class="placeholder" style="display:none;">Missing <code>assets/proto/dls-coverage.png</code></div>
+          <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Click to zoom</span>
+        </div>
+        <figcaption>Coverage, made visible: every outlined element carries a component name. The gaps are as informative as the hits.</figcaption>
+      </figure>
+      <ul class="clean">
+        <li><strong>Header, nav, tabs, cells, chips, banners, buttons, spinner, modal header</strong> &mdash; library components, named with their full variant string.</li>
+        <li><strong>Plan card, usage card, subscription history, payment method card, usage ring</strong> &mdash; <em>local</em>: real components, in the product file only.</li>
+        <li><strong>Upsell panel, billing toggle, compare-plan card, review summary, modal footer</strong> &mdash; <em>custom</em>: no component yet. Five entries, and a concrete argument for five additions to the system.</li>
+        <li><strong>Payment gateway checkout</strong> &mdash; marked as a placeholder, because the real gateway SDK renders it in production. The prototype says so rather than implying it is designed.</li>
+      </ul>
+      <div class="reflect">
+        <p>The handoff pass was supposed to save developers a question. It turned into the
+        cleanest design-system audit I have &mdash; because it was generated from what the screens
+        actually use, not from what anyone believed they used.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ UNIT 06: VERSIONING ============ -->
+  <section id="unit-versioning" data-unit>
+    <div class="shell narrow">
+      <div class="unit-divider">
+        <span class="unit-kicker"><span class="uk-num">06</span> Unit</span>
+        <h2 class="unit-title">Versioning</h2>
+        <p class="unit-desc">A developer does not need to see the design. They need to see what
+        changed since the build they already have. The prototype answers that question directly:
+        pick a version, and the menu becomes that build.</p>
+        <div class="unit-chips"><span>Five builds</span><span>Version picker</span><span>New vs Updated</span><span>Computed, not written</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ver-problem">
+    <div class="shell narrow">
+      <div class="section-head">
+        <span class="sec-num">Versioning &middot; The problem</span>
+        <h2>Handing over a flat file answers the wrong question.</h2>
+        <p class="lead">Every handoff after the first one is a diff, not a design. The developer
+        has v2.1 running. They do not want a tour of the product &mdash; they want the seven screens
+        that are new and the six that moved. Without that, the whole file gets re-read, or none of it does.</p>
+      </div>
+      <table class="compare">
+        <thead><tr><th>Handing over a file</th><th class="after">Handing over a version</th></tr></thead>
+        <tbody>
+          <tr><td class="before">"Here's the latest prototype." Everything looks equally new.</td><td class="after">Pick <b>v2.1</b> &mdash; the build you have. The menu shows exactly what was in it.</td></tr>
+          <tr><td class="before">A changelog in a separate document, written by hand, already stale.</td><td class="after">Badges on the screens themselves, <b>computed</b> from the frozen builds.</td></tr>
+          <tr><td class="before">"Did the review screen change?" &rarr; a meeting.</td><td class="after"><b>Updated</b> on the row. Open it and look.</td></tr>
+          <tr><td class="before">A new journey arrives buried among familiar screens.</td><td class="after">The whole group is marked <b>New</b>, header included.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="ver-picker">
+    <div class="shell narrow">
+      <div class="section-head">
+        <span class="sec-num">Versioning &middot; The picker</span>
+        <h2>Pick a build. The prototype becomes that build.</h2>
+        <p class="lead">Five frozen builds &mdash; v1.0, v1.1, v2.0, v2.1, v3.0 &mdash; sit behind one
+        select. Choosing one filters the screen menu down to the screens that belong to it. A screen
+        belongs to the version it first appeared in; v1.1 and v2.0 changed screens that already
+        existed, so they list those screens instead.</p>
+      </div>
+      <div class="ba-grid">
+        <div class="ba-col before">
+          <div class="ba-label"><span class="bdot"></span> v1.0 &middot; 15 Dec &mdash; the first build</div>
+          <div class="ba-frame" data-shot="assets/proto/version-v10.png">
+            <img src="assets/proto/version-v10.png" alt="The screen menu filtered to version 1.0: sign up and the onboarding screens, no badges" loading="lazy" decoding="async"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="ph" style="display:none;">assets/proto/version-v10.png</div>
+            <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Click to zoom</span>
+          </div>
+          <p class="ba-cap">Sign-up, onboarding, the first settings pages. No badges, because against v1.0 there is nothing to compare to.</p>
+        </div>
+        <div class="ba-col after">
+          <div class="ba-label"><span class="bdot"></span> v3.0 &middot; 23 Dec &mdash; a new journey</div>
+          <div class="ba-frame" data-shot="assets/proto/version-v30-new.png">
+            <img src="assets/proto/version-v30-new.png" alt="The menu filtered to version 3.0 on mobile web: seven customer-portal groups, each group header marked New" loading="lazy" decoding="async"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="ph" style="display:none;">assets/proto/version-v30-new.png</div>
+            <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Click to zoom</span>
+          </div>
+          <p class="ba-cap">v3.0 added a whole customer portal. Seven groups, every header marked <strong>New</strong> &mdash; roughly 45 states a developer has never seen.</p>
+        </div>
+      </div>
+      <figure>
+        <div class="frame" data-shot="assets/proto/jump-menu-badges.png">
+          <img src="assets/proto/jump-menu-badges.png" alt="The unfiltered screen menu with New, Updated and WIP badges beside individual screen states" loading="lazy" decoding="async"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+          <div class="placeholder" style="display:none;">Missing <code>assets/proto/jump-menu-badges.png</code></div>
+          <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Click to zoom</span>
+        </div>
+        <figcaption>The v3.0 handoff, computed against v2.1 &mdash; the last build development had. <strong>New</strong> is a screen they have never had. <strong>Updated</strong> is one they have that changed. <strong>WIP</strong> is one that is still being built.</figcaption>
+      </figure>
+      <div class="decision">
+        <div class="d-num">01</div>
+        <div><h4>Diff against the build they have, not the one before this.</h4><p class="d-rationale">The badges are computed against v2.1 because that is what development was running, not against v2.0 because it is the previous number. <b>Why it matters:</b> "what changed" is only meaningful relative to a specific person's last known state. Getting that reference wrong makes the badges noise.</p></div>
+      </div>
+      <div class="decision">
+        <div class="d-num">02</div>
+        <div><h4>Two badges, not one.</h4><p class="d-rationale"><strong>New</strong> and <strong>Updated</strong> need different reactions: one is read, the other is re-read. A single "changed" badge would collapse them and make the developer check everything. <b>Why it matters:</b> the whole value is in telling someone what they can safely skip.</p></div>
+      </div>
+      <div class="decision">
+        <div class="d-num">03</div>
+        <div><h4>Roll the badge up to the group.</h4><p class="d-rationale">A group header shows <strong>New</strong> if any of its screens is new, otherwise <strong>Updated</strong> if any changed &mdash; and a whole group can be flagged new when it is a new journey. <b>Why it matters:</b> you can scan twenty-one group headers in two seconds. Scanning a hundred and thirty rows is not scanning.</p></div>
+      </div>
+      <div class="decision">
+        <div class="d-num">04</div>
+        <div><h4>Compute it, don't write it.</h4><p class="d-rationale">The version sets were worked out by comparing the menus of the frozen builds in <code>versions/vX.Y</code>, not by maintaining a list. <b>Why it matters:</b> a hand-written changelog is wrong the first time someone forgets. A derived one cannot drift from the builds it was derived from.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ver-wip">
+    <div class="shell narrow">
+      <div class="section-head">
+        <span class="sec-num">Versioning &middot; Honest gaps</span>
+        <h2>The prototype says what it does not have yet.</h2>
+        <p class="lead">A Mobile web switch flips the whole prototype to phone layouts. Any state
+        with no phone screen is greyed in the menu, suffixed <code>&middot; WIP</code>, and a note sits
+        in the toolbar. The prototype volunteers its own gaps instead of letting someone discover
+        them in a sprint-planning meeting.</p>
+      </div>
+      <figure>
+        <div class="frame" data-shot="assets/proto/mobile-wip-bar.png">
+          <img src="assets/proto/mobile-wip-bar.png" alt="The prototype toolbar with the Mobile web switch on and a note reading Phone screen being built, WIP" loading="lazy" decoding="async"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+          <div class="placeholder" style="display:none;">Missing <code>assets/proto/mobile-wip-bar.png</code></div>
+          <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Click to zoom</span>
+        </div>
+        <figcaption>Mobile web on, on a screen whose phone layout does not exist yet. The toolbar says so.</figcaption>
+      </figure>
+      <div class="ba-grid" style="align-items:start">
+        <div class="ba-col">
+          <div class="ba-label"><span class="bdot"></span> The customer portal, on a phone</div>
+          <div class="ba-frame phone" data-shot="assets/proto/cp-dashboard.png">
+            <img src="assets/proto/cp-dashboard.png" alt="The customer portal dashboard on a phone: total outstanding, a pay button, records to pay and recent payments" loading="lazy" decoding="async"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="ph" style="display:none;">assets/proto/cp-dashboard.png</div>
+            <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Click to zoom</span>
+          </div>
+          <p class="ba-cap">Rendered inside a phone frame with the browser chrome and the address bar, because the portal is a mobile web page, not an app.</p>
+        </div>
+        <div class="ba-col">
+          <div class="ba-label"><span class="bdot"></span> A single record, overdue</div>
+          <div class="ba-frame phone" data-shot="assets/proto/cp-record-detail.png">
+            <img src="assets/proto/cp-record-detail.png" alt="A single overdue record on a phone, with the amount, the parties, the tax details and a pay button pinned to the bottom" loading="lazy" decoding="async"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="ph" style="display:none;">assets/proto/cp-record-detail.png</div>
+            <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Click to zoom</span>
+          </div>
+          <p class="ba-cap">The same build, in a second brand's theme &mdash; the white-label switch applies to the whole journey, not just the header.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ver-whitelabel">
+    <div class="shell narrow">
+      <div class="section-head">
+        <span class="sec-num">Versioning &middot; One more axis</span>
+        <h2>Three brands, the same screens, one switch.</h2>
+        <p class="lead">The customer portal is white-labelled: it wears the business's identity, not
+        the platform's. A merchant switch in the toolbar swaps the brand look across every screen
+        in the journey, so the question "does this hold up in a dark brand?" is answered by
+        clicking, not by mocking it up.</p>
+      </div>
+      <div class="ba-grid">
+        <div class="ba-col">
+          <div class="ba-label"><span class="bdot"></span> Brand A &middot; light, blue</div>
+          <div class="ba-frame phone" data-shot="assets/proto/whitelabel-atlas.png">
+            <img src="assets/proto/whitelabel-atlas.png" alt="The customer portal dashboard in a blue brand theme" loading="lazy" decoding="async"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="ph" style="display:none;">assets/proto/whitelabel-atlas.png</div>
+            <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Click to zoom</span>
+          </div>
+          <p class="ba-cap">The hero panel, the amounts and the active nav item all follow the brand's primary. The structure does not move.</p>
+        </div>
+        <div class="ba-col">
+          <div class="ba-label"><span class="bdot"></span> Brand B &middot; near-black</div>
+          <div class="ba-frame phone" data-shot="assets/proto/whitelabel-northwind.png">
+            <img src="assets/proto/whitelabel-northwind.png" alt="The same customer portal dashboard in a near-black brand theme" loading="lazy" decoding="async"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="ph" style="display:none;">assets/proto/whitelabel-northwind.png</div>
+            <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Click to zoom</span>
+          </div>
+          <p class="ba-cap">The hard case. A near-black primary is where contrast rules and the overdue red get tested, so it is in the prototype rather than in a review comment.</p>
+        </div>
+      </div>
+      <div class="step-callout">
+        <div class="step-callout-ico">&#9881;</div>
+        <div>
+          <h4>Why this belongs in the same file</h4>
+          <p>Version, platform and brand are three axes of the same product. Splitting them across
+          three artefacts is how a handoff becomes a scavenger hunt. One file, three switches, and
+          every combination is one click away.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCALE -->
+  <section id="scale" data-unit>
+    <div class="shell narrow">
+      <div class="section-head">
+        <span class="sec-num">The workflow &middot; Scale</span>
+        <h2>What one person shipped in nine days.</h2>
+        <p class="lead">Not a claim about speed for its own sake. The number that matters is the
+        one below it: how many of these states would have existed at all under the old loop, where
+        a prototype meant hand-wiring a happy path.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="n">21</div><div class="l">Groups in one &ldquo;Jump to&rdquo; menu, from sign-up to the customer portal's FAQ.</div></div>
+        <div class="stat"><div class="n">134</div><div class="l">Screen states, including the empty, error, loading and expired ones.</div></div>
+        <div class="stat"><div class="n">3</div><div class="l">Axes on the same screens: version, platform (desktop / mobile web) and brand.</div></div>
+      </div>
+      <table class="spec">
+        <thead><tr><th>Group</th><th>States</th><th>What it covers</th></tr></thead>
+        <tbody>
+          <tr><td>Sign up</td><td>9</td><td>Empty, filled, OTP sent, continuing without the code, verified, set password, back, account created.</td></tr>
+          <tr><td>Onboarding</td><td>9</td><td>Business size, reviewing what was found, merge or archive, syncing, synced with and without data.</td></tr>
+          <tr><td>Tour &amp; checklist</td><td>8</td><td>Three tour steps plus the checklist before a plan, on a trial, mid-way and collapsed.</td></tr>
+          <tr><td>Needs review</td><td>6</td><td>The reconciliation queue: banner, all items, three kinds of mismatch, all matched.</td></tr>
+          <tr><td>Records</td><td>9</td><td>List, filter drawer, first-run empty, three record states, create empty, create filled, preview.</td></tr>
+          <tr><td>Estimates &amp; adjustments</td><td>6</td><td>The secondary document types, and a record with an adjustment applied to it.</td></tr>
+          <tr><td>Customers &middot; Items &middot; Payments &middot; Reminders</td><td>19</td><td>Lists, first-run empties, quick views, profiles, drawers, two-step create and record flows, activity log.</td></tr>
+          <tr><td>Settings</td><td>17</td><td>Profile, accounting integration in three states, gateways, notifications, security, and eight pricing and billing states.</td></tr>
+          <tr><td>Change plan</td><td>1</td><td>One screen holding every plan-change case: upgrade, schedule, cancel, blocked, switch.</td></tr>
+          <tr><td>Customer portal &times; 7 groups</td><td>48</td><td>Sign in, dashboard, records, payments, subscriptions and autopay, statement, complaints and FAQ &mdash; all phone-first.</td></tr>
+          <tr><td>Log in</td><td>1</td><td>Marked <b>WIP</b>. In the menu, greyed, because leaving it out would imply it was finished.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ROLE -->
+  <section id="role">
+    <div class="shell narrow">
+      <div class="section-head">
+        <span class="sec-num">The workflow &middot; My role</span>
+        <h2>Product design, individual contributor &mdash; and the person who built the loop.</h2>
+        <p class="lead">Every screen in this prototype was designed by me in Figma before it was
+        built. The workflow around it &mdash; the skills, the handoff tagging, the version model &mdash;
+        was built because the design work needed it, not as a side project.</p>
+      </div>
+      <div class="stack-cols">
+        <div>
+          <h5 class="stack-h">Design</h5>
+          <ul class="clean tight">
+            <li>Flows, screens, states and variants for an admin portal and its customer portal.</li>
+            <li>Interface copy throughout: labels, helper text, errors, empty states.</li>
+            <li>The reconciliation model &mdash; what happens when two systems disagree about a record.</li>
+            <li>Motion direction for the marketing page, written as specifications rather than feelings.</li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="stack-h">Workflow</h5>
+          <ul class="clean tight">
+            <li>The Figma &rarr; MCP &rarr; code loop and the rules that keep it honest.</li>
+            <li>Reusable skills: intake, source rules, constraints, output shape, checks.</li>
+            <li>The <code>data-dls</code> handoff layer and its component map.</li>
+            <li>The version model and the New / Updated / WIP badge logic.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="reflect">
+        <p>The part worth stealing is not the tooling. It is that naming things properly in Figma
+        stopped being hygiene and started being load-bearing &mdash; because something downstream
+        reads those names and puts them in front of a developer.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT'S NEXT -->
+  <section id="future">
+    <div class="shell narrow">
+      <div class="section-head">
+        <span class="sec-num">The workflow &middot; What's next</span>
+        <h2>Where the loop still leaks.</h2>
+        <p class="lead">Three honest gaps, in the order they hurt.</p>
+      </div>
+      <ul class="clean">
+        <li><strong>The map is still written once.</strong> <code>DLS_MAP</code> pairs selectors with component names by hand. It should be generated from the library's Code Connect mappings, so a renamed variant updates everywhere instead of rotting quietly.</li>
+        <li><strong>Versions are frozen copies.</strong> Keeping <code>versions/vX.Y</code> as whole builds works and is dumb. The badges should come from a real diff of the screen inventory, not from comparing menus.</li>
+        <li><strong>Motion is specified twice.</strong> The numbers live in the code and in my head. They should live in the design file as variables, the same way colour already does &mdash; then the agent could read the duration the way it reads the hex.</li>
+      </ul>
+      <p class="para">None of these block the work. All three are the difference between a workflow
+      that happens to hold together and one that would still hold if somebody else ran it.</p>
+    </div>
+  </section>
+
+  <!-- MORE -->
+  <section id="more">
+    <div class="shell narrow">
+      <div class="section-head">
+        <span class="sec-num">More work</span>
+        <h2>Other projects.</h2>
+      </div>
+      <div class="more-grid">
+        <a class="more-card" href="../sihub-for-agents/"><div class="t">SiHub Agentic Experience</div><div class="d">What an AI assistant may do with a regulated product, and what it has to hand back to a person.</div></a>
+        <a class="more-card" href="../admin-dashboard/"><div class="t">Admin &amp; Dashboard Designs</div><div class="d">Operator consoles for an interoperable admin rail. Two clients live in production.</div></a>
+        <a class="more-card" href="../whitelabel-theme-automation/"><div class="t">Whitelabel Theming, Automated</div><div class="d">One brand HEX to a fully themed partner &mdash; 29 partners themed so far.</div></a>
+        <a class="more-card" href="../dls-overview/"><div class="t">DLS Component Catalog</div><div class="d">Component-by-component design system audit, pulled from Figma into a reference catalog.</div></a>
+        <a class="more-card" href="../recurring-payments-hub/"><div class="t">Recurring Payments Hub</div><div class="d">Mandate lifecycle redesigned into one dashboard across 50+ partner organizations.</div></a>
+        <a class="more-card" href="../wallet/"><div class="t">Wallet Solution</div><div class="d">Stored-value wallet SDK and its admin portal, whitelabelled for transit and logistics partners.</div></a>
+      </div>
+      <p class="lead" style="margin-top:26px"><a href="../">&larr; All work</a></p>
+    </div>
+  </section>
+
+</main>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-hidden="true"><img id="lightbox-img" alt=""></div>
+<script>
+document.addEventListener('click', function(e){
+  var shot = e.target.closest('[data-shot]');
+  if (shot) {
+    var lb = document.getElementById('lightbox');
+    document.getElementById('lightbox-img').src = shot.dataset.shot;
+    lb.classList.add('is-open'); lb.setAttribute('aria-hidden','false');
+  }
+  if (e.target.id === 'lightbox' || e.target.id === 'lightbox-img') {
+    var lb2 = document.getElementById('lightbox');
+    lb2.classList.remove('is-open'); lb2.setAttribute('aria-hidden','true');
+    document.getElementById('lightbox-img').removeAttribute('src');
+  }
+});
+document.addEventListener('keydown', function(e){
+  if (e.key !== 'Escape') return;
+  var lb = document.getElementById('lightbox');
+  if (!lb || !lb.classList.contains('is-open')) return;
+  lb.classList.remove('is-open'); lb.setAttribute('aria-hidden','true');
+  document.getElementById('lightbox-img').removeAttribute('src');
+});
+</script>
+
+<section id="cs-contact" class="cs-contact" aria-labelledby="cs-contact-h">
+  <div class="shell">
+    <div class="cs-contact-row">
+      <h2 id="cs-contact-h" data-reveal>Let's <a class="hover-link" href="mailto:mridhulaswin92@gmail.com">work together</a> &rarr;</h2>
+      <div class="cs-contact-links" data-reveal style="--d:120ms">
+        <a href="mailto:mridhulaswin92@gmail.com"><span class="k">Email</span> <span class="hover-link">mridhulaswin92@gmail.com</span></a>
+        <a href="https://www.linkedin.com/in/mridhul-aswin-6637202bb/?skipRedirect=true" target="_blank" rel="noopener"><span class="k">LinkedIn</span> <span class="hover-link">/in/mridhul-aswin-6637202bb</span></a>
+        <a href="../work/"><span class="k">Work</span> <span class="hover-link">All eleven projects</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="cs-foot">
+  <div class="shell cs-foot-inner">
+    <span class="b">Mridhul Aswin<i>.</i></span>
+    <span>Product designer, fintech &middot; <span class="cs-yr">2026</span></span>
+  </div>
+</footer>
+
+<script>document.querySelectorAll('.cs-yr').forEach(function(e){e.textContent=new Date().getFullYear()});</script>
+
+<script src="../scripts/reveal.js?v=65" defer onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>
